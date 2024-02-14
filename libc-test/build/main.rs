@@ -4881,9 +4881,6 @@ fn test_linux(t: &Target) {
             // so opt out of tests for constants which are different in later kernels.
             "NF_NETDEV_NUMHOOKS" | "RLIM_NLIMITS" | "NFT_MSG_MAX" if uclibc => true,
 
-            // DIFF(main): fixed in 1.0 with e9abac9ac2
-            "CLONE_CLEAR_SIGHAND" | "CLONE_INTO_CGROUP" => true,
-
             // Recent additions
             "RWF_NOAPPEND" => kernel < (6, 9),
             "RWF_ATOMIC" => kernel < (6, 11),
