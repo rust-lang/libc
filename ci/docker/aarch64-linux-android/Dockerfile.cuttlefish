@@ -24,7 +24,7 @@ RUN curl -fsSL https://us-apt.pkg.dev/doc/repo-signing-key.gpg \
 WORKDIR /android/
 ENV ANDROID_ARCH=aarch64
 # The API level we compile against, same baseline as the qemu-user job.
-ARG ANDROID_API=24
+ARG ANDROID_API=26
 COPY android-install-ndk.sh /android/
 RUN /android/android-install-ndk.sh
 
