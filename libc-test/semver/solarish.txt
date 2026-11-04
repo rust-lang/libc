@@ -13,7 +13,6 @@ IP_BOUND_IF
 IP_DONTFRAG
 IP_PKTINFO
 IP_TOS
-IP_TTL
 LIO_NOP
 LIO_NOWAIT
 LIO_READ
@@ -45,7 +44,6 @@ aio_suspend
 aio_waitn
 aio_write
 aiocb
-bind
 execl
 execle
 execlp
