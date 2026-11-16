@@ -2,22 +2,21 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "config:recommended",
-    ":maintainLockFilesMonthly",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
   baseBranchPatterns: ["main", "libc-0.2"],
   lockFileMaintenance: {
     enabled: true,
-    // Every other Monday. Renovate requires a range, hence `* *` rather
+    // Every other Monday. Renovate requires a range, hence `* 0-3` rather
     // than `0 0`.
-    schedule: ["* * 1-7,15-21 * 1"]
+    schedule: ["* 0-3 1-7,15-21 * 1"]
   },
   packageRules: [
     {
       matchCategories: ["rust"],
       matchJsonata: ["isBreaking != true"],
       // Disable non-breaking change updates because they
-      // are updated periodically with lockfile maintainance.
+      // are updated periodically with lockfile maintenance.
       enabled: false,
     },
     {
