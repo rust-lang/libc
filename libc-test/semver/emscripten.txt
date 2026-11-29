@@ -42,3 +42,4 @@ getpwnam_r
 getpwuid_r
 icmp6_filter
 in6_pktinfo
+tzset

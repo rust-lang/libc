@@ -2584,6 +2584,7 @@ tolower
 toupper
 truncate64
 ttyname
+tzset
 ucontext_t
 uid_t
 uint16_t
