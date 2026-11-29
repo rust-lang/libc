@@ -3760,6 +3760,7 @@ extern "C" {
     pub fn time(time: *mut time_t) -> time_t;
     pub fn gmtime(time_p: *const time_t) -> *mut tm;
     pub fn localtime(time_p: *const time_t) -> *mut tm;
+    pub fn tzset();
 
     pub fn mknod(pathname: *const c_char, mode: mode_t, dev: crate::dev_t) -> c_int;
     pub fn uname(buf: *mut crate::utsname) -> c_int;

@@ -1623,6 +1623,8 @@ extern "C" {
     #[cfg_attr(not(musl32_time64), allow(deprecated))]
     #[cfg_attr(musl_redir_time64, link_name = "__timegm_time64")]
     pub fn timegm(tm: *mut crate::tm) -> time_t;
+    #[cfg_attr(target_os = "netbsd", link_name = "__tzset50")]
+    pub fn tzset();
 
     #[cfg_attr(target_os = "netbsd", link_name = "__mknod50")]
     #[cfg_attr(

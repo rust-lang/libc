@@ -2638,6 +2638,7 @@ truncate
 truncate64
 ttyname
 ttyname_r
+tzset
 ucred
 uid_t
 uint16_t

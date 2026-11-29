@@ -6172,7 +6172,7 @@ fn test_qurt(t: &Target) {
             // Skip time functions (some are in generic headers, not QuRT posix)
             "time" | "clock" | "difftime" | "mktime" | "gmtime" | "gmtime_r" | "localtime"
             | "localtime_r" | "asctime" | "asctime_r" | "ctime" | "ctime_r" | "strftime"
-            | "strptime" | "nanosleep" => true,
+            | "strptime" | "nanosleep" | "tzset" => true,
             // Skip signal functions that use sigaction (it's a macro in QuRT)
             "sigaction" => true,
             // Skip signal functions from generic toolchain headers

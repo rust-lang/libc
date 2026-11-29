@@ -18,6 +18,7 @@ extern "C" {
     pub fn gmtime_r(timep: *const time_t, result: *mut tm) -> *mut tm;
     pub fn localtime(timep: *const time_t) -> *mut tm;
     pub fn localtime_r(timep: *const time_t, result: *mut tm) -> *mut tm;
+    pub fn tzset();
     pub fn asctime(tm: *const tm) -> *mut c_char;
     pub fn asctime_r(tm: *const tm, buf: *mut c_char) -> *mut c_char;
     pub fn ctime(timep: *const time_t) -> *mut c_char;
