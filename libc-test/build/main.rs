@@ -911,6 +911,7 @@ fn test_redox(t: &Target) {
         "fnmatch.h",
         "grp.h",
         "limits.h",
+        "link.h",
         "locale.h",
         "netdb.h",
         "netinet/in.h",
