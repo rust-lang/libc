@@ -86,6 +86,11 @@ s! {
         pub ai_next: *mut crate::addrinfo,
     }
 
+    pub struct if_nameindex {
+        pub if_index: c_uint,
+        pub if_name: *mut c_char,
+    }
+
     pub struct Dl_info {
         pub dli_fname: *const c_char,
         pub dli_fbase: *mut c_void,
@@ -946,6 +951,7 @@ pub const PF_INET: c_int = 2;
 pub const PF_INET6: c_int = 10;
 pub const PF_UNIX: c_int = 1;
 pub const PF_UNSPEC: c_int = 0;
+pub const MSG_CMSG_CLOEXEC: c_int = 0x40000000;
 pub const MSG_CTRUNC: c_int = 8;
 pub const MSG_DONTROUTE: c_int = 4;
 pub const MSG_EOR: c_int = 128;
@@ -954,6 +960,7 @@ pub const MSG_PEEK: c_int = 2;
 pub const MSG_TRUNC: c_int = 32;
 pub const MSG_DONTWAIT: c_int = 64;
 pub const MSG_WAITALL: c_int = 256;
+pub const MSG_NOSIGNAL: c_int = 0x4000;
 pub const SCM_RIGHTS: c_int = 1;
 pub const SHUT_RD: c_int = 0;
 pub const SHUT_WR: c_int = 1;
@@ -988,6 +995,7 @@ pub const SO_DOMAIN: c_int = 39;
 pub const SOCK_STREAM: c_int = 1;
 pub const SOCK_DGRAM: c_int = 2;
 pub const SOCK_RAW: c_int = 3;
+pub const SOCK_RDM: c_int = 4;
 pub const SOCK_NONBLOCK: c_int = 0o4_000;
 pub const SOCK_CLOEXEC: c_int = 0o2_000_000;
 pub const SOCK_SEQPACKET: c_int = 5;
@@ -1426,6 +1434,10 @@ extern "C" {
 
     // malloc.h
     pub fn memalign(align: size_t, size: size_t) -> *mut c_void;
+
+    // net/if.h
+    pub fn if_nameindex() -> *const if_nameindex;
+    pub fn if_freenameindex(ptr: *mut if_nameindex);
 
     // netdb.h
     pub fn getnameinfo(
