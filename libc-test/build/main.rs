@@ -976,6 +976,7 @@ fn test_redox(t: &Target) {
         "limits.h",
         "link.h",
         "locale.h",
+        "net/if.h",
         "netdb.h",
         "netinet/in.h",
         "netinet/ip.h",
