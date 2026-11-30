@@ -868,17 +868,26 @@ extern "C" {
     pub fn snprintf(s: *mut c_char, n: size_t, format: *const c_char, ...) -> c_int;
     pub fn sprintf(s: *mut c_char, format: *const c_char, ...) -> c_int;
     #[cfg_attr(
-        all(target_os = "linux", not(target_env = "uclibc")),
+        all(
+            target_os = "linux",
+            not(any(target_env = "uclibc", target_env = "ohos"))
+        ),
         link_name = "__isoc99_fscanf"
     )]
     pub fn fscanf(stream: *mut crate::FILE, format: *const c_char, ...) -> c_int;
     #[cfg_attr(
-        all(target_os = "linux", not(target_env = "uclibc")),
+        all(
+            target_os = "linux",
+            not(any(target_env = "uclibc", target_env = "ohos"))
+        ),
         link_name = "__isoc99_scanf"
     )]
     pub fn scanf(format: *const c_char, ...) -> c_int;
     #[cfg_attr(
-        all(target_os = "linux", not(target_env = "uclibc")),
+        all(
+            target_os = "linux",
+            not(any(target_env = "uclibc", target_env = "ohos"))
+        ),
         link_name = "__isoc99_sscanf"
     )]
     pub fn sscanf(s: *const c_char, format: *const c_char, ...) -> c_int;
