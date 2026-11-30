@@ -4938,6 +4938,15 @@ extern "C" {
     pub fn closefrom(lowfd: c_int);
     pub fn close_range(lowfd: c_uint, highfd: c_uint, flags: c_int) -> c_int;
 
+    pub fn posix_spawn_file_actions_addchdir_np(
+        actions: *mut crate::posix_spawn_file_actions_t,
+        path: *const c_char,
+    ) -> c_int;
+    pub fn posix_spawn_file_actions_addfchdir_np(
+        actions: *mut crate::posix_spawn_file_actions_t,
+        fd: c_int,
+    ) -> c_int;
+
     pub fn execvpe(
         file: *const c_char,
         argv: *const *const c_char,
