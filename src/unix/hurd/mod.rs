@@ -230,7 +230,6 @@ pub type sigevent_t = sigevent;
 pub type nfds_t = c_ulong;
 
 pub type tcflag_t = c_uint;
-pub type cc_t = c_uchar;
 pub type speed_t = c_int;
 
 pub type sigval_t = crate::sigval;
@@ -780,11 +779,6 @@ s! {
 
     pub struct sched_param {
         pub sched_priority: c_int,
-    }
-
-    pub struct iovec {
-        pub iov_base: *mut c_void,
-        pub iov_len: size_t,
     }
 
     pub struct passwd {
@@ -1403,8 +1397,6 @@ cfg_if! {
 pub const RLIM64_INFINITY: rlim64_t = 0x7fffffffffffffff;
 pub const RLIM_SAVED_MAX: rlim_t = RLIM_INFINITY;
 pub const RLIM_SAVED_CUR: rlim_t = RLIM_INFINITY;
-pub const PRIO_MIN: c_int = -20;
-pub const PRIO_MAX: c_int = 20;
 
 // pwd.h
 pub const NSS_BUFLEN_PASSWD: usize = 1024;
@@ -1630,8 +1622,6 @@ pub const IPOPT_TS_TSANDADDR: u8 = 1;
 pub const IPOPT_TS_PRESPEC: u8 = 3;
 
 // net/if_arp.h
-pub const ARPOP_REQUEST: u16 = 1;
-pub const ARPOP_REPLY: u16 = 2;
 pub const ARPOP_RREQUEST: u16 = 3;
 pub const ARPOP_RREPLY: u16 = 4;
 pub const ARPOP_InREQUEST: u16 = 8;
@@ -2150,7 +2140,6 @@ pub const SIGTRAP: c_int = 5;
 pub const SIGKILL: c_int = 9;
 pub const SIGPIPE: c_int = 13;
 pub const SIGALRM: c_int = 14;
-pub const SIGIOT: c_int = 6;
 pub const SIGBUS: c_int = 10;
 pub const SIGSYS: c_int = 12;
 pub const SIGEMT: c_int = 7;
@@ -2300,9 +2289,6 @@ pub const S_IFREG: mode_t = 0o10_0000;
 pub const S_IFIFO: mode_t = 0o1_0000;
 pub const S_IFLNK: mode_t = 0o12_0000;
 pub const S_IFSOCK: mode_t = 0o14_0000;
-pub const S_ISUID: mode_t = 0o4000;
-pub const S_ISGID: mode_t = 0o2000;
-pub const S_ISVTX: mode_t = 0o1000;
 pub const S_IRUSR: mode_t = 0o0400;
 pub const S_IWUSR: mode_t = 0o0200;
 pub const S_IXUSR: mode_t = 0o0100;
@@ -2483,7 +2469,6 @@ pub const F_GETLK64: c_int = 10;
 pub const F_SETLK64: c_int = 11;
 pub const F_SETLKW64: c_int = 12;
 pub const F_DUPFD_CLOEXEC: c_int = 1030;
-pub const FD_CLOEXEC: c_int = 1;
 pub const F_RDLCK: c_int = 1;
 pub const F_WRLCK: c_int = 2;
 pub const F_UNLCK: c_int = 3;
@@ -3397,18 +3382,13 @@ pub const SO_ERROR: c_int = 4103;
 pub const SO_STYLE: c_int = 4104;
 pub const SO_TYPE: c_int = 4104;
 
-pub const IPPROTO_IP: c_int = 0;
-pub const IPPROTO_ICMP: c_int = 1;
 pub const IPPROTO_IGMP: c_int = 2;
 pub const IPPROTO_IPIP: c_int = 4;
-pub const IPPROTO_TCP: c_int = 6;
 pub const IPPROTO_EGP: c_int = 8;
 pub const IPPROTO_PUP: c_int = 12;
-pub const IPPROTO_UDP: c_int = 17;
 pub const IPPROTO_IDP: c_int = 22;
 pub const IPPROTO_TP: c_int = 29;
 pub const IPPROTO_DCCP: c_int = 33;
-pub const IPPROTO_IPV6: c_int = 41;
 pub const IPPROTO_RSVP: c_int = 46;
 pub const IPPROTO_GRE: c_int = 47;
 pub const IPPROTO_ESP: c_int = 50;
@@ -3430,7 +3410,6 @@ pub const IPPROTO_MAX: c_int = 263;
 pub const IPPROTO_HOPOPTS: c_int = 0;
 pub const IPPROTO_ROUTING: c_int = 43;
 pub const IPPROTO_FRAGMENT: c_int = 44;
-pub const IPPROTO_ICMPV6: c_int = 58;
 pub const IPPROTO_NONE: c_int = 59;
 pub const IPPROTO_DSTOPTS: c_int = 60;
 pub const IPPROTO_MH: c_int = 135;
@@ -3461,14 +3440,6 @@ pub const IPPORT_WHOSERVER: crate::in_port_t = 513;
 pub const IPPORT_ROUTESERVER: crate::in_port_t = 520;
 pub const IPPORT_USERRESERVED: crate::in_port_t = 5000;
 
-pub const DT_UNKNOWN: c_uchar = 0;
-pub const DT_FIFO: c_uchar = 1;
-pub const DT_CHR: c_uchar = 2;
-pub const DT_DIR: c_uchar = 4;
-pub const DT_BLK: c_uchar = 6;
-pub const DT_REG: c_uchar = 8;
-pub const DT_LNK: c_uchar = 10;
-pub const DT_SOCK: c_uchar = 12;
 pub const DT_WHT: c_uchar = 14;
 
 pub const ST_RDONLY: c_ulong = 1;
@@ -4046,8 +4017,6 @@ extern "C" {
     pub fn sendfile(out_fd: c_int, in_fd: c_int, offset: *mut off_t, count: size_t) -> ssize_t;
     // FIXME(1.0,deprecate,64): lfs binding to be removed
     pub fn sendfile64(out_fd: c_int, in_fd: c_int, offset: *mut off64_t, count: size_t) -> ssize_t;
-
-    pub fn shutdown(__fd: c_int, __how: c_int) -> c_int;
 
     pub fn sethostname(name: *const c_char, len: size_t) -> c_int;
     pub fn getdomainname(name: *mut c_char, len: size_t) -> c_int;
