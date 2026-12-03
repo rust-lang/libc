@@ -72,7 +72,6 @@ pub type __cpu_mask = __ulongword_type;
 pub type __loff_t = __off64_t;
 pub type __caddr_t = *mut c_char;
 pub type __intptr_t = __sword_type;
-pub type __ptrdiff_t = __sword_type;
 pub type __socklen_t = __u32_type;
 pub type __sig_atomic_t = c_int;
 pub type __time64_t = __int64_t;
@@ -336,39 +335,6 @@ s! {
         pub ss_family: sa_family_t,
         __ss_padding: Padding<[c_char; 122usize]>,
         __ss_align: __uint32_t,
-    }
-
-    pub struct sockaddr_at {
-        pub _address: u8,
-    }
-
-    pub struct sockaddr_ax25 {
-        pub _address: u8,
-    }
-
-    pub struct sockaddr_x25 {
-        pub _address: u8,
-    }
-
-    pub struct sockaddr_dl {
-        pub _address: u8,
-    }
-    pub struct sockaddr_eon {
-        pub _address: u8,
-    }
-    pub struct sockaddr_inarp {
-        pub _address: u8,
-    }
-
-    pub struct sockaddr_ipx {
-        pub _address: u8,
-    }
-    pub struct sockaddr_iso {
-        pub _address: u8,
-    }
-
-    pub struct sockaddr_ns {
-        pub _address: u8,
     }
 
     pub struct addrinfo {
@@ -1431,7 +1397,6 @@ pub const PF_DLI: c_int = 13;
 pub const PF_LAT: c_int = 14;
 pub const PF_HYLINK: c_int = 15;
 pub const PF_APPLETALK: c_int = 16;
-pub const PF_ROUTE: c_int = 17;
 pub const PF_XTP: c_int = 19;
 pub const PF_COIP: c_int = 20;
 pub const PF_CNT: c_int = 21;
@@ -1465,7 +1430,6 @@ pub const AF_DLI: c_int = 13;
 pub const AF_LAT: c_int = 14;
 pub const AF_HYLINK: c_int = 15;
 pub const AF_APPLETALK: c_int = 16;
-pub const AF_ROUTE: c_int = 17;
 pub const pseudo_AF_XTP: c_int = 19;
 pub const AF_COIP: c_int = 20;
 pub const AF_CNT: c_int = 21;
@@ -2942,7 +2906,6 @@ pub const POSIX_MADV_NORMAL: c_int = 0;
 pub const POSIX_MADV_RANDOM: c_int = 1;
 pub const POSIX_MADV_SEQUENTIAL: c_int = 2;
 pub const POSIX_MADV_WILLNEED: c_int = 3;
-pub const POSIX_MADV_WONTNEED: c_int = 4;
 
 pub const MS_ASYNC: c_int = 1;
 pub const MS_SYNC: c_int = 0;
@@ -3635,7 +3598,6 @@ pub const PTHREAD_RWLOCK_INITIALIZER: pthread_rwlock_t = pthread_rwlock_t {
     __attr: ptr::null_mut(),
     __data: ptr::null_mut(),
 };
-pub const PTHREAD_STACK_MIN: size_t = 0;
 
 // Non-public helper constants
 const _UTSNAME_LENGTH: usize = 1024;
@@ -4645,8 +4607,6 @@ extern "C" {
     pub fn syncfs(fd: c_int) -> c_int;
     pub fn fdatasync(fd: c_int) -> c_int;
 
-    #[deprecated(since = "0.2.187", note = "This routine doesn't exist upstream.")]
-    pub fn fallocate64(fd: c_int, mode: c_int, offset: off64_t, len: off64_t) -> c_int;
     #[cfg_attr(gnu_file_offset_bits64, link_name = "posix_fallocate64")]
     pub fn posix_fallocate(fd: c_int, offset: off_t, len: off_t) -> c_int;
     // FIXME(1.0,deprecate,64): lfs binding to be removed
