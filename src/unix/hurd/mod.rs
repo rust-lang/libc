@@ -95,11 +95,6 @@ pub type useconds_t = __useconds_t;
 pub type pid_t = __pid_t;
 pub type socklen_t = __socklen_t;
 
-pub type _Float32 = f32;
-pub type _Float64 = f64;
-pub type _Float32x = f64;
-pub type _Float64x = f64;
-
 pub type u_char = __u_char;
 pub type u_short = __u_short;
 pub type u_int = __u_int;
@@ -241,8 +236,6 @@ pub type gregset_t = [greg_t; 19usize];
 pub type __ioctl_dir = c_uint;
 
 pub type __ioctl_datum = c_uint;
-
-pub type __error_t_codes = c_int;
 
 pub type int_least8_t = __int_least8_t;
 pub type int_least16_t = __int_least16_t;
@@ -772,10 +765,6 @@ s! {
         pub semusz: c_int,
         pub semvmx: c_int,
         pub semaem: c_int,
-    }
-
-    pub struct _IO_FILE {
-        _unused: Padding<[u8; 0]>,
     }
 
     pub struct sched_param {
@@ -2254,20 +2243,6 @@ pub const MINSIGSTKSZ: usize = 8192;
 pub const SIGSTKSZ: usize = 40960;
 
 // sys/stat.h
-pub const __S_IFMT: mode_t = 0o17_0000;
-pub const __S_IFDIR: mode_t = 0o4_0000;
-pub const __S_IFCHR: mode_t = 0o2_0000;
-pub const __S_IFBLK: mode_t = 0o6_0000;
-pub const __S_IFREG: mode_t = 0o10_0000;
-pub const __S_IFLNK: mode_t = 0o12_0000;
-pub const __S_IFSOCK: mode_t = 0o14_0000;
-pub const __S_IFIFO: mode_t = 0o1_0000;
-pub const __S_ISUID: mode_t = 0o4000;
-pub const __S_ISGID: mode_t = 0o2000;
-pub const __S_ISVTX: mode_t = 0o1000;
-pub const __S_IREAD: mode_t = 0o0400;
-pub const __S_IWRITE: mode_t = 0o0200;
-pub const __S_IEXEC: mode_t = 0o0100;
 pub const S_INOCACHE: mode_t = 0o20_0000;
 pub const S_IUSEUNK: mode_t = 0o40_0000;
 pub const S_IUNKNOWN: mode_t = 0o700_0000;
