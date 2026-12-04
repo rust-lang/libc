@@ -224,7 +224,7 @@ pub type sigevent_t = sigevent;
 pub type nfds_t = c_ulong;
 
 pub type tcflag_t = c_uint;
-pub type speed_t = c_int;
+pub type speed_t = c_uint;
 
 pub type sigval_t = crate::sigval;
 
