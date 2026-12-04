@@ -575,7 +575,7 @@ s! {
     }
 
     pub struct statvfs {
-        pub __f_type: c_uint,
+        pub f_type: c_uint,
         pub f_bsize: c_ulong,
         pub f_blocks: fsblkcnt_t,
         pub f_bfree: fsblkcnt_t,
@@ -592,7 +592,7 @@ s! {
 
     // FIXME(1.0,deprecate,64): lfs binding to be removed
     pub struct statvfs64 {
-        pub __f_type: c_uint,
+        pub f_type: c_uint,
         pub f_bsize: c_ulong,
         pub f_blocks: __fsblkcnt64_t,
         pub f_bfree: __fsblkcnt64_t,
