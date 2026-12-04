@@ -1002,6 +1002,37 @@ s2! {
         pub pvi_rdir: vnode_info_path,
     }
 
+    #[cfg(target_os = "macos")]
+    pub struct proc_regioninfo {
+        pub pri_protection: u32,
+        pub pri_max_protection: u32,
+        pub pri_inheritance: u32,
+        pub pri_flags: u32,
+        pub pri_offset: u64,
+        pub pri_behavior: u32,
+        pub pri_user_wired_count: u32,
+        pub pri_user_tag: u32,
+        pub pri_pages_resident: u32,
+        pub pri_pages_shared_now_private: u32,
+        pub pri_pages_swapped_out: u32,
+        pub pri_pages_dirtied: u32,
+        pub pri_ref_count: u32,
+        pub pri_shadow_depth: u32,
+        pub pri_share_mode: u32,
+        pub pri_private_pages_resident: u32,
+        pub pri_shared_pages_resident: u32,
+        pub pri_obj_id: u32,
+        pub pri_depth: u32,
+        pub pri_address: u64,
+        pub pri_size: u64,
+    }
+
+    #[cfg(target_os = "macos")]
+    pub struct proc_regionwithpathinfo {
+        pub prp_prinfo: proc_regioninfo,
+        pub prp_vip: vnode_info_path,
+    }
+
     #[exhaustive] // FIXME(exhaustive): review for 1.0
     pub struct vm_statistics {
         pub free_count: natural_t,
@@ -3779,6 +3810,7 @@ cfg_if! {
         pub const PROC_PIDTBSDINFO: c_int = 3;
         pub const PROC_PIDTASKINFO: c_int = 4;
         pub const PROC_PIDTHREADINFO: c_int = 5;
+        pub const PROC_PIDREGIONPATHINFO: c_int = 8;
         pub const PROC_PIDVNODEPATHINFO: c_int = 9;
         pub const PROC_PIDT_SHORTBSDINFO: c_int = 13;
         pub const PROC_PIDPATHINFO_MAXSIZE: c_int = 4096;
