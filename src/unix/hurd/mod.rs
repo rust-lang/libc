@@ -42,7 +42,6 @@ pub type __mode_t = __u32_type;
 pub type __nlink_t = __uword_type;
 pub type __off_t = __slongword_type;
 pub type __off64_t = __squad_type;
-pub type __pid_t = __s32_type;
 pub type __rlim_t = __ulongword_type;
 pub type __rlim64_t = __uquad_type;
 pub type __blkcnt_t = __slongword_type;
@@ -91,7 +90,6 @@ cfg_if! {
 // FIXME(1.0,deprecate,64): lfs binding to be removed
 pub type off64_t = __off64_t;
 pub type useconds_t = __useconds_t;
-pub type pid_t = __pid_t;
 pub type socklen_t = __socklen_t;
 
 pub type _Float32 = f32;
@@ -438,8 +436,8 @@ s! {
         pub si_signo: c_int,
         pub si_errno: c_int,
         pub si_code: c_int,
-        pub si_pid: __pid_t,
-        pub si_uid: __uid_t,
+        pub si_pid: crate::pid_t,
+        pub si_uid: crate::uid_t,
         pub si_addr: *mut c_void,
         pub si_status: c_int,
         pub si_band: c_long,
@@ -929,7 +927,7 @@ s! {
 
         pub l_start: off_t,
         pub l_len: off_t,
-        pub l_pid: __pid_t,
+        pub l_pid: crate::pid_t,
     }
 
     // FIXME(1.0,deprecate,64): lfs binding to be removed
@@ -946,7 +944,7 @@ s! {
 
         pub l_start: __off64_t,
         pub l_len: __off64_t,
-        pub l_pid: __pid_t,
+        pub l_pid: crate::pid_t,
     }
 
     pub struct glob_t {
@@ -2863,8 +2861,8 @@ pub const TCP_MSS_DESIRED: usize = 1220;
 
 // sys/wait.h
 pub const WCOREFLAG: c_int = 128;
-pub const WAIT_ANY: pid_t = -1;
-pub const WAIT_MYPGRP: pid_t = 0;
+pub const WAIT_ANY: crate::pid_t = -1;
+pub const WAIT_MYPGRP: crate::pid_t = 0;
 
 // sys/file.h
 pub const LOCK_SH: c_int = 1;
