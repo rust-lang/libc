@@ -1,7 +1,7 @@
 ///! Definitions for Apache NuttX RTOS.
 ///!
-///! Following definitions are based on NuttX 13.0.0.
-///! See https://github.com/apache/nuttx/tree/releases/13.0 for more details.
+///! Following definitions are based on NuttX 13.1.0.
+///! See https://github.com/apache/nuttx/tree/releases/13.1 for more details.
 use crate::prelude::*;
 use crate::{
     in6_addr,
@@ -12,9 +12,9 @@ use crate::{
 
 pub type pid_t = c_int;
 pub type nlink_t = u16;
-pub type ino_t = u16;
+pub type ino_t = u32;
 pub type blkcnt_t = u64;
-pub type blksize_t = i16;
+pub type blksize_t = i32;
 pub type cc_t = u8;
 pub type clock_t = i64;
 pub type dev_t = i32;
@@ -194,6 +194,7 @@ s! {
     }
 
     pub struct dirent {
+        pub d_ino: ino_t,
         pub d_type: u8,
         pub d_name: [c_char; __NAME_MAX__ + 1],
     }
