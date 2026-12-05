@@ -34,8 +34,6 @@ pub type __int_least64_t = __int64_t;
 pub type __uint_least64_t = __uint64_t;
 
 pub type __dev_t = __uword_type;
-pub type __uid_t = __u32_type;
-pub type __gid_t = __u32_type;
 pub type __ino_t = __ulongword_type;
 pub type __ino64_t = __uquad_type;
 pub type __mode_t = __u32_type;
@@ -76,8 +74,6 @@ pub type __sig_atomic_t = c_int;
 pub type __time64_t = __int64_t;
 pub type wchar_t = c_int;
 pub type wint_t = c_uint;
-pub type gid_t = __gid_t;
-pub type uid_t = __uid_t;
 
 cfg_if! {
     if #[cfg(any(target_pointer_width = "64", gnu_file_offset_bits64))] {
@@ -456,15 +452,15 @@ s! {
         pub st_rdev: __dev_t,
         pub st_mode: __mode_t,
         pub st_nlink: __nlink_t,
-        pub st_uid: __uid_t,
-        pub st_gid: __gid_t,
+        pub st_uid: crate::uid_t,
+        pub st_gid: crate::gid_t,
         pub st_size: off_t,
         pub st_atim: timespec,
         pub st_mtim: timespec,
         pub st_ctim: timespec,
         pub st_blksize: __blksize_t,
         pub st_blocks: blkcnt_t,
-        pub st_author: __uid_t,
+        pub st_author: crate::uid_t,
         pub st_flags: c_uint,
         st_spare: Padding<
             [c_int; if cfg!(not(gnu_file_offset_bits64)) {
@@ -492,15 +488,15 @@ s! {
         pub st_rdev: __dev_t,
         pub st_mode: __mode_t,
         pub st_nlink: __nlink_t,
-        pub st_uid: __uid_t,
-        pub st_gid: __gid_t,
+        pub st_uid: crate::uid_t,
+        pub st_gid: crate::gid_t,
         pub st_size: __off64_t,
         pub st_atim: timespec,
         pub st_mtim: timespec,
         pub st_ctim: timespec,
         pub st_blksize: __blksize_t,
         pub st_blocks: __blkcnt64_t,
-        pub st_author: __uid_t,
+        pub st_author: crate::uid_t,
         pub st_flags: c_uint,
         st_spare: Padding<
             [c_int; if size_of::<__fsid_t>() == size_of::<c_int>() {
@@ -737,8 +733,8 @@ s! {
     pub struct passwd {
         pub pw_name: *mut c_char,
         pub pw_passwd: *mut c_char,
-        pub pw_uid: __uid_t,
-        pub pw_gid: __gid_t,
+        pub pw_uid: crate::uid_t,
+        pub pw_gid: crate::gid_t,
         pub pw_gecos: *mut c_char,
         pub pw_dir: *mut c_char,
         pub pw_shell: *mut c_char,
