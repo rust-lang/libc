@@ -864,7 +864,6 @@ s! {
         pub release: [c_char; _UTSNAME_LENGTH],
         pub version: [c_char; _UTSNAME_LENGTH],
         pub machine: [c_char; _UTSNAME_LENGTH],
-        pub domainname: [c_char; _UTSNAME_LENGTH],
     }
 
     // FIXME(1.0,deprecate,64): lfs binding to be removed
