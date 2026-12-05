@@ -852,10 +852,13 @@ s! {
         pub msg_len: c_uint,
     }
 
-    pub struct ifreq {
-        /// interface name, e.g. "en0"
-        pub ifr_name: [c_char; crate::IFNAMSIZ],
-        pub ifr_ifru: crate::sockaddr,
+    pub struct ifmap {
+        pub mem_start: c_ulong,
+        pub mem_end: c_ulong,
+        pub base_addr: c_ushort,
+        pub irq: c_uchar,
+        pub dma: c_uchar,
+        pub port: c_uchar,
     }
 
     pub struct utsname {
@@ -1203,6 +1206,27 @@ s_no_extra_traits! {
     pub union __c_anonymous_ifaddrs_ifa_ifu {
         pub ifu_broadaddr: *mut sockaddr,
         pub ifu_dstaddr: *mut sockaddr,
+    }
+
+    pub struct ifreq {
+        /// interface name, e.g. "en0"
+        pub ifr_name: [c_char; crate::IFNAMSIZ],
+        pub ifr_ifru: __c_anonymous_ifr_ifru,
+    }
+
+    pub union __c_anonymous_ifr_ifru {
+        pub ifru_addr: crate::sockaddr,
+        pub ifru_dstaddr: crate::sockaddr,
+        pub ifru_broadaddr: crate::sockaddr,
+        pub ifru_netmask: crate::sockaddr,
+        pub ifru_hwaddr: crate::sockaddr,
+        pub ifru_flags: c_short,
+        pub ifru_ivalue: c_int,
+        pub ifru_mtu: c_int,
+        pub ifru_map: ifmap,
+        pub ifru_slave: [c_char; crate::IFNAMSIZ],
+        pub ifru_newname: [c_char; crate::IFNAMSIZ],
+        pub ifru_data: __caddr_t,
     }
 }
 
