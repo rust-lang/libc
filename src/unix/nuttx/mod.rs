@@ -315,7 +315,7 @@ const __PTHREAD_RWLOCK_SIZE__: usize = 28;
 const __SEM_SIZE__: usize = 10;
 const __NAME_MAX__: usize = 64;
 const __FDSET_SIZE__: usize = 10;
-const __SIGSET_SIZE__: usize = 8;
+const __SIGSET_SIZE__: usize = 2;
 
 pub const PTHREAD_COND_INITIALIZER: pthread_cond_t = pthread_cond_t {
     __val: [0; __PTHREAD_COND_SIZE__],
