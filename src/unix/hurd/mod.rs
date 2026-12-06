@@ -1460,6 +1460,8 @@ pub const ITIMER_REAL: c_int = 0;
 pub const ITIMER_VIRTUAL: c_int = 1;
 pub const ITIMER_PROF: c_int = 2;
 
+pub const _POSIX_VDISABLE: crate::cc_t = 0;
+
 // netinet/in.h
 pub const SOL_IP: c_int = 0;
 pub const SOL_TCP: c_int = 6;
