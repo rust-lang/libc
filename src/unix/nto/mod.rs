@@ -2132,10 +2132,25 @@ pub const RLIMIT_MEMLOCK: c_int = 7;
 pub const RLIMIT_NOFILE: c_int = 5;
 pub const RLIMIT_NPROC: c_int = 8;
 pub const RLIMIT_RSS: c_int = 6;
+#[cfg(target_os = "qnx")]
+pub const RLIMIT_SIGEVENT_NP: c_int = 12;
 pub const RLIMIT_STACK: c_int = 3;
 pub const RLIMIT_VMEM: c_int = 6;
 #[deprecated(since = "0.2.64", note = "Not stable across OS versions")]
 pub const RLIM_NLIMITS: c_int = if cfg!(target_os = "nto") { 14 } else { 19 };
+
+pub const _NOTIFY_COND_EXTEN: c_int = 0x80000000u32 as c_int;
+pub const _NOTIFY_COND_OBAND: c_int = 0x40000000;
+pub const _NOTIFY_COND_OUTPUT: c_int = 0x20000000;
+pub const _NOTIFY_COND_INPUT: c_int = 0x10000000;
+pub const _NOTIFY_COND_MASK: c_int = 0xf0000000u32 as c_int;
+
+pub const _NOTIFY_ACTION_TRANARM: c_int = 0x0;
+pub const _NOTIFY_ACTION_CONDARM: c_int = 0x1;
+pub const _NOTIFY_ACTION_POLL: c_int = 0x2;
+pub const _NOTIFY_ACTION_POLLARM: c_int = 0x3;
+pub const _NOTIFY_ACTION_EDGEARM: c_int = 0x4;
+pub const _NOTIFY_ACTION_MASK: c_int = 0x7;
 
 pub const SCHED_ADJTOHEAD: c_int = 5;
 pub const SCHED_ADJTOTAIL: c_int = 6;
@@ -2148,6 +2163,8 @@ pub const SIGCLD: c_int = SIGCHLD;
 pub const SIGDEADLK: c_int = 7;
 pub const SIGEMT: c_int = 7;
 pub const SIGEV_NONE: c_int = 0;
+#[cfg(target_os = "qnx")]
+pub const SIGEV_PULSE: c_int = 4;
 pub const SIGEV_SIGNAL: c_int = if cfg!(target_os = "nto") { 129 } else { 1 };
 pub const SIGEV_THREAD: c_int = if cfg!(target_os = "nto") { 135 } else { 7 };
 pub const SO_USELOOPBACK: c_int = 0x0040;
@@ -2466,6 +2483,25 @@ f! {
 
     pub const safe fn minor(dev: crate::dev_t) -> c_uint {
         (dev as c_uint) & 0x3ff
+    }
+
+    #[cfg(target_os = "qnx")]
+    pub unsafe fn SIGEV_PULSE_INIT(
+        ev: *mut sigevent,
+        coid: c_int,
+        priority: c_short,
+        code: c_short,
+        value: *mut c_void,
+    ) -> () {
+        (*ev).sigev_notify = SIGEV_PULSE;
+        // `sigev_coid` shares a union with `sigev_signo`.
+        (*ev).sigev_signo = coid;
+        (*ev).sigev_value = crate::sigval { sival_ptr: value };
+        // `__sigev_un2` holds `struct { short sigev_code; short sigev_priority; }`.
+        ptr::addr_of_mut!((*ev).__sigev_un2).write(0);
+        let st = ptr::addr_of_mut!((*ev).__sigev_un2).cast::<c_short>();
+        *st = code;
+        *st.add(1) = priority;
     }
 }
 
@@ -2890,6 +2926,8 @@ extern "C" {
 
     pub fn ctermid(s: *mut c_char) -> *mut c_char;
     pub fn ioctl(fd: c_int, request: c_int, ...) -> c_int;
+    pub fn ionotify(fd: c_int, action: c_int, flags: c_int, event: *const crate::sigevent)
+        -> c_int;
 
     pub fn mallinfo() -> crate::mallinfo;
     pub fn getpwent_r(
