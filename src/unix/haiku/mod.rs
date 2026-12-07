@@ -1892,6 +1892,22 @@ extern "C" {
         fildes: c_int,
         newfildes: c_int,
     ) -> c_int;
+    pub fn posix_spawn_file_actions_addchdir(
+        file_actions: *mut posix_spawn_file_actions_t,
+        path: *const c_char,
+    ) -> c_int;
+    pub fn posix_spawn_file_actions_addfchdir(
+        file_actions: *mut posix_spawn_file_actions_t,
+        fildes: c_int,
+    ) -> c_int;
+    pub fn posix_spawn_file_actions_addchdir_np(
+        file_actions: *mut posix_spawn_file_actions_t,
+        path: *const c_char,
+    ) -> c_int;
+    pub fn posix_spawn_file_actions_addfchdir_np(
+        file_actions: *mut posix_spawn_file_actions_t,
+        fildes: c_int,
+    ) -> c_int;
 
     pub fn posix_spawnattr_init(attr: *mut posix_spawnattr_t) -> c_int;
     pub fn posix_spawnattr_destroy(attr: *mut posix_spawnattr_t) -> c_int;
