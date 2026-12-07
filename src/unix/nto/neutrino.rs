@@ -293,6 +293,15 @@ s_no_extra_traits! {
         pub hypinfo: syspage_entry_info,
         pub cluster: syspage_array_info,
     }
+
+    pub struct _pulse {
+        pub type_: u16,
+        pub subtype: u16,
+        pub code: i8,
+        zero: Padding<[u8; 3]>,
+        pub value: crate::sigval,
+        pub scoid: i32,
+    }
 }
 
 pub const SYSMGR_PID: u32 = 1;
