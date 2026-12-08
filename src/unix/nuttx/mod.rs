@@ -574,18 +574,18 @@ pub const MSG_EOR: i32 = 0x000080;
 pub const SOL_SOCKET: i32 = 1;
 // Socket-level options
 pub const SO_BROADCAST: i32 = 1;
-pub const SO_ERROR: i32 = 4;
+pub const SO_ERROR: i32 = 69;
 pub const SO_KEEPALIVE: i32 = 5;
 pub const SO_LINGER: i32 = 6;
 pub const SO_OOBINLINE: i32 = 7;
-pub const SO_RCVBUF: i32 = 8;
+pub const SO_RCVBUF: i32 = 64;
 pub const SO_RCVTIMEO: i32 = 10;
-pub const SO_REUSEADDR: i32 = 11;
-pub const SO_SNDBUF: i32 = 12;
-pub const SO_SNDTIMEO: i32 = 14;
-pub const SO_TYPE: i32 = 15;
+pub const SO_REUSEADDR: i32 = 0;
+pub const SO_SNDBUF: i32 = 66;
+pub const SO_SNDTIMEO: i32 = 11;
+pub const SO_TYPE: i32 = 68;
 // Protocol-level socket options may begin with this value
-pub const __SO_PROTOCOL: i32 = 16;
+pub const __SO_PROTOCOL: i32 = 11;
 // Values for the 'how' argument of shutdown()
 pub const SHUT_RD: i32 = 1;
 pub const SHUT_WR: i32 = 2;
