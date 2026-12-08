@@ -17,6 +17,13 @@ echo "RUSTFLAGS: '$RUSTFLAGS'"
 uname -a
 dpkg -l | grep libc- || true
 
+timeout 1
+sysctl machdep hw.optional|| true
+timeout 1
+system_profiler SPHardwareDataType || true
+timeout 1
+exit
+
 cmd="cargo test --target $target ${LIBC_CI_ZBUILD_STD+"-Zbuild-std"}"
 doc_cmd="cargo doc --target $target ${LIBC_CI_ZBUILD_STD+"-Zbuild-std"} --no-deps --workspace"
 test_flags="--skip check_style"
