@@ -611,6 +611,7 @@ MSG_DONTWAIT
 MSG_MCAST
 MSG_NOSIGNAL
 MSG_WAITFORONE
+NBBY
 NET_RT_DUMP
 NET_RT_FLAGS
 NET_RT_IFLIST
@@ -1289,6 +1290,7 @@ glob_t
 globfree
 hcreate
 hdestroy
+howmany
 hsearch
 icmp6_filter
 id_t
