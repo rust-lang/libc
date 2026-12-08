@@ -35,7 +35,7 @@ pub type suseconds_t = i32;
 pub type tcflag_t = u32;
 pub type clockid_t = c_int;
 pub type time_t = i64;
-pub type pollevent_t = u32;
+pub type pollevent_t = c_short;
 
 cfg_if! {
     if #[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))] {
@@ -281,11 +281,6 @@ s! {
         pub fd: c_int,
         pub events: pollevent_t,
         pub revents: pollevent_t,
-
-        // Used internally by NuttX
-        pub arg: *const c_void,
-        pub cb: *const c_void,
-        pub r#priv: *const c_void,
     }
 }
 
@@ -545,7 +540,7 @@ pub const POLLOUT: pollevent_t = 0x04;
 pub const POLLWRNORM: pollevent_t = 0x04;
 pub const POLLWRBAND: pollevent_t = 0x04;
 pub const POLLHUP: pollevent_t = 0x10;
-pub const POLLRDHUP: pollevent_t = 0x10;
+pub const POLLRDHUP: pollevent_t = 0x2000;
 pub const POLLERR: pollevent_t = 0x08;
 pub const POLLNVAL: pollevent_t = 0x20;
 
