@@ -220,7 +220,7 @@ s! {
         pub c_oflag: tcflag_t,
         pub c_cflag: tcflag_t,
         pub c_lflag: tcflag_t,
-        pub c_cc: [cc_t; 12],
+        pub c_cc: [cc_t; 17],
         pub c_speed: speed_t,
         __reserved: Padding<[usize; __DEFAULT_RESERVED_SIZE__]>,
     }
