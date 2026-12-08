@@ -250,6 +250,7 @@ cfg_if! {
     } else if #[cfg(target_os = "openbsd")] {
         pub use sys::ipc::*;
         pub use sys::sched::*;
+        pub use sys::select::*;
         pub use sys::sensors::*;
         pub use sys::sysctl::*;
         pub use uvm::uvmexp::*;

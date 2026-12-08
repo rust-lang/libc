@@ -493,6 +493,7 @@ fn test_openbsd(t: &Target) {
         "sys/auxv.h",
         "paths.h",
         "uvm/uvmexp.h",
+        "sys/select.h",
     );
 
     cfg.rename_type(|ty| match ty {
