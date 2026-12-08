@@ -332,8 +332,8 @@ pub const EXIT_SUCCESS: i32 = 0;
 pub const EXIT_FAILURE: i32 = 1;
 
 // time.h
-pub const CLOCK_REALTIME: i32 = 0;
-pub const CLOCK_MONOTONIC: i32 = 1;
+pub const CLOCK_REALTIME: i32 = 1;
+pub const CLOCK_MONOTONIC: i32 = 2;
 
 // errno.h
 pub const EPERM: i32 = 1;
