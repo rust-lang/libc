@@ -494,6 +494,7 @@ fn test_openbsd(t: &Target) {
         "paths.h",
         "uvm/uvmexp.h",
         "sys/select.h",
+        "netinet/if_ether.h",
     );
 
     cfg.rename_type(|ty| match ty {
