@@ -1543,7 +1543,7 @@ f! {
     }
 
     pub unsafe fn ELF32_R_INFO(sym: Elf32_Word, t: Elf32_Word) -> Elf32_Word {
-        sym << (8 + t) & 0xff
+        (sym << 8) + (t & 0xff)
     }
 
     pub unsafe fn ELF64_R_SYM(val: Elf64_Xword) -> Elf64_Xword {
@@ -1555,7 +1555,7 @@ f! {
     }
 
     pub unsafe fn ELF64_R_INFO(sym: Elf64_Xword, t: Elf64_Xword) -> Elf64_Xword {
-        sym << (32 + t)
+        (sym << 32).wrapping_add(t)
     }
 
     pub const safe fn makedev(major: c_uint, minor: c_uint) -> crate::dev_t {
