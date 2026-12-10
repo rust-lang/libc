@@ -855,6 +855,7 @@ pub const MS_SYNC: c_int = 2;
 
 pub const SCM_RIGHTS: c_int = 0x01;
 pub const SCM_TIMESTAMP: c_int = 0x02;
+pub const SCM_REALTIME: c_int = 0x05;
 
 pub const MAP_TYPE: c_int = 0x3;
 
