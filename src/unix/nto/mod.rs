@@ -1151,6 +1151,11 @@ pub const SO_SNDTIMEO: c_int = 0x1005;
 pub const SO_TIMESTAMP: c_int = 0x0400;
 pub const SO_ACCEPTCONN: c_int = 0x0002;
 
+pub const SO_TS_CLOCK: c_int = 0x1017;
+pub const SO_TS_REALTIME_MICRO: c_int = 0x0;
+pub const SO_TS_REALTIME: c_int = 0x2;
+pub const SO_TS_DEFAULT: c_int = SO_TS_REALTIME_MICRO;
+
 pub const TIOCM_LE: c_int = 0x0100;
 pub const TIOCM_DTR: c_int = 0x0001;
 pub const TIOCM_RTS: c_int = 0x0002;

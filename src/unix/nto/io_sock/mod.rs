@@ -107,6 +107,15 @@ pub const TCP_KEEPCNT: c_int = 1024;
 pub const IP_RECVTOS: c_int = 68;
 pub const IP_ADD_SOURCE_MEMBERSHIP: c_int = 70;
 pub const IP_DROP_SOURCE_MEMBERSHIP: c_int = 71;
+pub const SO_TS_BINTIME: c_int = 0x1;
+pub const SO_TS_MONOTONIC: c_int = 0x3;
+#[cfg(target_os = "nto")]
+pub const SO_TS_CLOCK_MAX: c_int = SO_TS_MONOTONIC;
+
+#[cfg(target_os = "qnx")]
+pub const SO_TS_PTP: c_int = 4; // SO_TS_PTP is only available in QNX8's version of io-sock
+#[cfg(target_os = "qnx")]
+pub const SO_TS_CLOCK_MAX: c_int = SO_TS_PTP;
 
 extern "C" {
     pub fn sendmmsg(
