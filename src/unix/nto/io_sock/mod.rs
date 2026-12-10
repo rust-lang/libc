@@ -9,6 +9,16 @@
 
 use crate::prelude::*;
 
+cfg_if! {
+    if #[cfg(target_os = "nto")] {
+        mod nto;
+        pub use self::nto::*;
+    } else if #[cfg(target_os = "qnx")] {
+        mod qnx;
+        pub use self::qnx::*;
+    }
+}
+
 s! {
     pub struct in_addr {
         pub s_addr: crate::in_addr_t,
@@ -107,6 +117,8 @@ pub const TCP_KEEPCNT: c_int = 1024;
 pub const IP_RECVTOS: c_int = 68;
 pub const IP_ADD_SOURCE_MEMBERSHIP: c_int = 70;
 pub const IP_DROP_SOURCE_MEMBERSHIP: c_int = 71;
+pub const SO_TS_BINTIME: c_int = 0x1;
+pub const SO_TS_MONOTONIC: c_int = 0x3;
 
 extern "C" {
     pub fn sendmmsg(
