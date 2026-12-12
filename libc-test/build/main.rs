@@ -922,6 +922,7 @@ fn test_redox(t: &Target) {
         "poll.h",
         "pwd.h",
         "semaphore.h",
+        "signal.h",
         "string.h",
         "strings.h",
         "sys/file.h",
@@ -944,6 +945,48 @@ fn test_redox(t: &Target) {
         "utime.h",
         "wchar.h",
     );
+
+    cfg.skip_alias(|ty| {
+        match ty.ident() {
+            // relibc does not define `sighandler_t`; `SIG_DFL`, `SIG_IGN` and `SIG_ERR` are
+            // function pointer macros, so there is no type to compare against.
+            "sighandler_t" => true,
+
+            // Incomplete types in C.
+            "DIR" | "FILE" | "fpos_t" => true,
+
+            // Opaque structures in relibc: `srand` and the `pthread_*` functions take pointers
+            // to them, but their layout is not part of the public headers.
+            n if n.starts_with("pthread_") => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_const(move |constant| {
+        match constant.ident() {
+            // relibc does not define `sighandler_t`, so there is no C type to compare against.
+            "SIG_DFL" | "SIG_ERR" | "SIG_IGN" => true,
+
+            // These have no corresponding macro in `<signal.h>`.
+            "SIGIOT" => true,
+
+            // FIXME(redox): incomplete support for the `epoll`, `syslog` and `net/if` headers.
+            n if n.starts_with("EPOLL") => true,
+            n if n.starts_with("LOG_") => true,
+            "IFNAMSIZ" | "IF_NAMESIZE" => true,
+
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct_field_type(move |struct_, field| {
+        match (struct_.ident(), field.ident()) {
+            // In C, `sa_sigaction` is an unnamed union of `sa_handler` and `sa_sigaction`; in
+            // Rust, it is a `sighandler_t`, which relibc does not define.
+            ("sigaction", "sa_sigaction") => true,
+            _ => false,
+        }
+    });
 
     cfg.build_test("../src/lib.rs", "ctest_output.rs");
 }
