@@ -47,6 +47,7 @@ UT_LINESIZE
 UT_NAMESIZE
 _CS_V6_ENV
 _CS_V7_ENV
+_SC_MINSIGSTKSZ
 adjtimex
 aio_cancel
 aio_error
