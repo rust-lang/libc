@@ -619,6 +619,8 @@ pub const _SC_TRACE_USER_EVENT_MAX: c_int = 245;
 pub const _SC_XOPEN_STREAMS: c_int = 246;
 pub const _SC_THREAD_ROBUST_PRIO_INHERIT: c_int = 247;
 pub const _SC_THREAD_ROBUST_PRIO_PROTECT: c_int = 248;
+#[cfg(not(target_env = "uclibc"))]
+pub const _SC_MINSIGSTKSZ: c_int = 249;
 
 pub const _CS_PATH: c_int = 0;
 pub const _CS_POSIX_V6_WIDTH_RESTRICTED_ENVS: c_int = 1;
