@@ -4731,6 +4731,8 @@ fn test_linux(t: &Target) {
                 "SO_DETACH_REUSEPORT_BPF" if old_musl => return true,
                 // Since 1.2.3
                 "SO_BUSY_POLL_BUDGET" | "SO_PREFER_BUSY_POLL" if old_musl => return true,
+                // Since 1.2.4
+                "_SC_MINSIGSTKSZ" if old_musl => return true,
 
                 // FIXME(musl): value was updated in new musl
                 "RLIM_NLIMITS" => return true,
