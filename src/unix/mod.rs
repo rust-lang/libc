@@ -2362,13 +2362,24 @@ cfg_if! {
 cfg_if! {
     if #[cfg(any(target_os = "nto", target_os = "qnx"))] {
         extern "C" {
+            #[cfg(target_os = "nto")]
             pub fn readlinkat(
                 dirfd: c_int,
                 pathname: *const c_char,
                 buf: *mut c_char,
                 bufsiz: size_t,
             ) -> c_int;
+            #[cfg(target_os = "nto")]
             pub fn readlink(path: *const c_char, buf: *mut c_char, bufsz: size_t) -> c_int;
+            #[cfg(target_os = "qnx")]
+            pub fn readlinkat(
+                dirfd: c_int,
+                pathname: *const c_char,
+                buf: *mut c_char,
+                bufsiz: size_t,
+            ) -> ssize_t;
+            #[cfg(target_os = "qnx")]
+            pub fn readlink(path: *const c_char, buf: *mut c_char, bufsz: size_t) -> ssize_t;
             pub fn pselect(
                 nfds: c_int,
                 readfds: *mut fd_set,
