@@ -869,7 +869,7 @@ extern "C" {
     pub fn sprintf(s: *mut c_char, format: *const c_char, ...) -> c_int;
     #[cfg_attr(
         all(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "kellos"),
             not(any(target_env = "uclibc", target_env = "ohos"))
         ),
         link_name = "__isoc99_fscanf"
@@ -877,7 +877,7 @@ extern "C" {
     pub fn fscanf(stream: *mut crate::FILE, format: *const c_char, ...) -> c_int;
     #[cfg_attr(
         all(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "kellos"),
             not(any(target_env = "uclibc", target_env = "ohos"))
         ),
         link_name = "__isoc99_scanf"
@@ -885,7 +885,7 @@ extern "C" {
     pub fn scanf(format: *const c_char, ...) -> c_int;
     #[cfg_attr(
         all(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "kellos"),
             not(any(target_env = "uclibc", target_env = "ohos"))
         ),
         link_name = "__isoc99_sscanf"
@@ -1576,7 +1576,7 @@ extern "C" {
     #[cfg_attr(
         any(
             all(
-                target_os = "linux",
+                any(target_os = "linux", target_os = "kellos"),
                 not(any(target_env = "musl", target_env = "ohos"))
             ),
             target_os = "freebsd",
@@ -2560,6 +2560,9 @@ cfg_if! {
     if #[cfg(target_env = "newlib")] {
         mod newlib;
         pub use self::newlib::*;
+    } else if #[cfg(target_os = "kellos")] {
+        mod kellos;
+        pub use self::kellos::*;
     } else if #[cfg(any(
         target_os = "linux",
         target_os = "l4re",

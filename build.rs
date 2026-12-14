@@ -125,7 +125,7 @@ const CHECK_CFG_EXTRA: &[(&str, &[&str])] = &[
         "target_os",
         &[
             "switch", "aix", "ohos", "hurd", "rtems", "visionos", "nuttx", "cygwin", "qurt", "qnx",
-            "helenos", "qtee",
+            "helenos", "qtee", "kellos",
         ],
     ),
     (
@@ -277,7 +277,8 @@ fn main() {
         || target_arch == "hexagon"
         || target_arch == "riscv32"
         || target_env == "ohos"
-        || target_abi == "pauthtest";
+        || target_abi == "pauthtest"
+        || target_os == "kellos";
 
     // Single entry-point to enable `time64` on supported platforms.
     let time64 = env_flag("CARGO_CFG_LIBC_UNSTABLE_TIME64");
@@ -356,7 +357,7 @@ fn main() {
     }
 
     // `__USE_TIME_BITS64` is set on any platform if `time_t` is 64 bits.
-    if target_os == "linux" && target_ptr_width == "64" {
+    if matches!(target_os.as_str(), "linux" | "kellos") && target_ptr_width == "64" {
         cfgs.push(Cfg::LinuxTimeBits64);
     }
 
@@ -510,7 +511,10 @@ fn validate_cfg(list: &[Cfg], target_env: &str, target_os: &str, target_ptr_widt
                 )
             }
             Cfg::LinuxTimeBits64 => {
-                assert_eq!(target_os, "linux", "{cfg:?} set on non-linux platform");
+                assert!(
+                    matches!(target_os, "linux" | "kellos"),
+                    "{cfg:?} set on non-linux platform"
+                );
             }
             Cfg::MuslV1_2 => {
                 assert!(

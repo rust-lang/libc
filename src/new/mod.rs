@@ -90,7 +90,7 @@ cfg_if! {
     } else if #[cfg(target_os = "l4re")] {
         mod l4re;
         // pub(crate) use l4re::*;
-    } else if #[cfg(target_os = "linux")] {
+    } else if #[cfg(any(target_os = "linux", target_os = "kellos"))] {
         mod linux_uapi;
         pub(crate) use linux_uapi::*;
     } else if #[cfg(target_os = "netbsd")] {
@@ -183,7 +183,7 @@ cfg_if! {
         pub use linux::fs::*;
         pub use linux::types::*;
         pub use sys::socket::*;
-    } else if #[cfg(target_os = "linux")] {
+    } else if #[cfg(any(target_os = "linux", target_os = "kellos"))] {
         pub use asm::socket::*;
         pub use linux::can::bcm::*;
         pub use linux::can::error::*;
@@ -306,7 +306,8 @@ cfg_if! {
             target_os = "android",
             target_os = "emscripten",
             target_os = "l4re",
-            target_os = "linux"
+            target_os = "linux",
+            target_os = "kellos"
         ))]
         pub use pthread::*;
         pub use unistd::*;

@@ -301,23 +301,23 @@ cfg_if! {
                 pub stx_dio_offset_align: crate::__u32,
                 // The following fields are not available on Android as of
                 // 2026-06.
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_subvol: crate::__u64,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_atomic_write_unit_min: crate::__u32,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_atomic_write_unit_max: crate::__u32,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_atomic_write_segments_max: crate::__u32,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_dio_read_offset_align: crate::__u32,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 pub stx_atomic_write_unit_max_opt: crate::__u32,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 __statx_pad2: Padding<[crate::__u32; 1]>,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "kellos"))]
                 __statx_pad3: Padding<[crate::__u64; 8]>,
-                #[cfg(not(target_os = "linux"))]
+                #[cfg(not(any(target_os = "linux", target_os = "kellos")))]
                 __statx_pad3: Padding<[crate::__u64; 12]>,
             }
 
@@ -1023,7 +1023,7 @@ pub const TCP_CONGESTION: c_int = 13;
 pub const TCP_MD5SIG: c_int = 14;
 cfg_if! {
     if #[cfg(all(
-        target_os = "linux",
+        any(target_os = "linux", target_os = "kellos"),
         any(target_env = "gnu", target_env = "musl", target_env = "ohos")
     ))] {
         // WARN: deprecated
@@ -2353,7 +2353,7 @@ cfg_if! {
     if #[cfg(target_os = "emscripten")] {
         mod emscripten;
         pub use self::emscripten::*;
-    } else if #[cfg(target_os = "linux")] {
+    } else if #[cfg(any(target_os = "linux", target_os = "kellos"))] {
         mod linux;
         pub use self::linux::*;
         mod linux_l4re_shared;
