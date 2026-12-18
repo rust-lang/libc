@@ -507,6 +507,7 @@ fn test_openbsd(t: &Target) {
         "uvm/uvmexp.h",
         "sys/select.h",
         "netinet/if_ether.h",
+        "net80211/ieee80211.h",
     );
 
     cfg.rename_type(|ty| match ty {
@@ -541,6 +542,7 @@ fn test_openbsd(t: &Target) {
             // Field is named `type` in C but that is a Rust keyword,
             // so these fields are translated to `type_` in the bindings.
             "type_" if struct_ == "sensor" => "type".to_string(),
+            "type_" if struct_ == "ieee80211_eapol_key" => "type".to_string(),
 
             _ => return None,
         };
@@ -558,6 +560,8 @@ fn test_openbsd(t: &Target) {
             // Remove in OpenBSD 8.0
             "KERN_STACKGAPRANDOM" => true,
 
+            // Compound literals
+            "ATHEROS_OUI" | "BROADCOM_OUI" | "IEEE80211_OUI" | "MICROSOFT_OUI" => true,
             _ => false,
         }
     });
@@ -576,6 +580,7 @@ fn test_openbsd(t: &Target) {
 
     cfg.alias_is_c_enum(move |ty| match ty {
         "sensor_type" | "sensor_status" => true,
+        "ieee80211_edca_ac" | "ieee80211_htprot" => true,
         _ => false,
     });
 
