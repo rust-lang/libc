@@ -908,6 +908,8 @@ extern "C" {
     pub fn rmdir(path: *const c_char) -> c_int;
     pub fn sleep(secs: c_uint) -> c_uint;
     pub fn unlink(c: *const c_char) -> c_int;
+    pub fn pipe(fds: *mut c_int) -> c_int;
+    pub fn pipe2(fds: *mut c_int, flags: c_int) -> c_int;
     pub fn pread(fd: c_int, buf: *mut c_void, count: size_t, offset: off_t) -> ssize_t;
     pub fn pwrite(fd: c_int, buf: *const c_void, count: size_t, offset: off_t) -> ssize_t;
 
