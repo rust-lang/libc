@@ -3383,10 +3383,6 @@ pub const RTLD_DI_TLS_MODID: c_int = 9;
 pub const RTLD_DI_TLS_DATA: c_int = 10;
 pub const RTLD_DI_PHDR: c_int = 11;
 
-/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
-/// for details.
-pub const RTLD_DI_MAX: c_int = 11;
-
 pub const SI_ASYNCIO: c_int = -4;
 pub const SI_MESGQ: c_int = -3;
 pub const SI_TIMER: c_int = -2;
