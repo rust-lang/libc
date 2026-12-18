@@ -173,6 +173,9 @@ cfg_if! {
     } else if #[cfg(target_env = "uclibc")] {
         mod uclibc;
         pub(crate) use uclibc::*;
+    } else if #[cfg(target_os = "cosmo")] {
+        mod cosmo;
+        pub(crate) use cosmo::*;
     }
 }
 
@@ -310,7 +313,8 @@ cfg_if! {
             target_os = "android",
             target_os = "emscripten",
             target_os = "l4re",
-            target_os = "linux"
+            target_os = "linux",
+            target_os = "cosmo",
         ))]
         pub use pthread::*;
         pub use unistd::*;

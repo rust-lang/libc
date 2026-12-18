@@ -5,14 +5,19 @@
 use crate::prelude::*;
 
 extern "C" {
-    #[cfg(any(target_os = "android", target_os = "linux"))]
+    #[cfg(any(target_os = "android", target_os = "linux", target_os = "cosmo"))]
     pub fn pthread_atfork(
         prepare: Option<unsafe extern "C" fn()>,
         parent: Option<unsafe extern "C" fn()>,
         child: Option<unsafe extern "C" fn()>,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_attr_getguardsize(
         attr: *const crate::pthread_attr_t,
         guardsize: *mut size_t,
@@ -23,19 +28,30 @@ extern "C" {
         target_os = "l4re",
         target_os = "linux",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_attr_getinheritsched(
         attr: *const crate::pthread_attr_t,
         inheritsched: *mut c_int,
     ) -> c_int;
 
-    #[cfg(any(target_os = "l4re", target_os = "linux", target_vendor = "apple"))]
+    #[cfg(any(
+        target_os = "l4re",
+        target_os = "linux",
+        target_vendor = "apple",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_attr_getschedparam(
         attr: *const crate::pthread_attr_t,
         param: *mut crate::sched_param,
     ) -> c_int;
 
-    #[cfg(any(target_os = "l4re", target_os = "linux", target_vendor = "apple"))]
+    #[cfg(any(
+        target_os = "l4re",
+        target_os = "linux",
+        target_vendor = "apple",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_attr_getschedpolicy(
         attr: *const crate::pthread_attr_t,
         policy: *mut c_int,
@@ -45,7 +61,8 @@ extern "C" {
         target_os = "android",
         target_os = "emscripten",
         target_os = "linux",
-        target_os = "l4re"
+        target_os = "l4re",
+        target_os = "cosmo",
     ))]
     pub fn pthread_attr_getstack(
         attr: *const crate::pthread_attr_t,
@@ -53,34 +70,51 @@ extern "C" {
         stacksize: *mut size_t,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo"
+    ))]
     pub fn pthread_attr_setguardsize(attr: *mut crate::pthread_attr_t, guardsize: size_t) -> c_int;
 
     #[cfg(any(
         target_os = "android",
         target_os = "l4re",
         target_os = "linux",
-        target_vendor = "apple"
+        target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_attr_setinheritsched(
         attr: *mut crate::pthread_attr_t,
         inheritsched: c_int,
     ) -> c_int;
 
-    #[cfg(any(target_os = "l4re", target_os = "linux", target_vendor = "apple"))]
+    #[cfg(any(
+        target_os = "l4re",
+        target_os = "linux",
+        target_vendor = "apple",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_attr_setschedparam(
         attr: *mut crate::pthread_attr_t,
         param: *const crate::sched_param,
     ) -> c_int;
 
-    #[cfg(any(target_os = "l4re", target_os = "linux", target_vendor = "apple"))]
+    #[cfg(any(
+        target_os = "l4re",
+        target_os = "linux",
+        target_vendor = "apple",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_attr_setschedpolicy(attr: *mut crate::pthread_attr_t, policy: c_int) -> c_int;
 
     #[cfg(any(
         target_os = "android",
         target_os = "emscripten",
         target_os = "linux",
-        target_os = "l4re"
+        target_os = "l4re",
+        target_os = "cosmo",
     ))]
     pub fn pthread_attr_setstack(
         attr: *mut crate::pthread_attr_t,
@@ -88,41 +122,80 @@ extern "C" {
         stacksize: size_t,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrier_destroy(barrier: *mut crate::pthread_barrier_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrier_init(
         barrier: *mut crate::pthread_barrier_t,
         attr: *const crate::pthread_barrierattr_t,
         count: c_uint,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrier_wait(barrier: *mut crate::pthread_barrier_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrierattr_destroy(attr: *mut crate::pthread_barrierattr_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "linux"))]
+    #[cfg(any(target_os = "android", target_os = "linux", target_os = "cosmo"))]
     pub fn pthread_barrierattr_getpshared(
         attr: *const crate::pthread_barrierattr_t,
         shared: *mut c_int,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrierattr_init(attr: *mut crate::pthread_barrierattr_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_barrierattr_setpshared(
         attr: *mut crate::pthread_barrierattr_t,
         shared: c_int,
     ) -> c_int;
 
-    #[cfg(any(target_os = "l4re", all(target_os = "linux", not(target_env = "ohos"))))]
+    #[cfg(any(
+        target_os = "l4re",
+        all(target_os = "linux", not(target_env = "ohos"),),
+        target_os = "cosmo",
+    ))]
     pub fn pthread_cancel(thread: crate::pthread_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "emscripten", target_os = "linux",))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "emscripten",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_condattr_getclock(
         attr: *const crate::pthread_condattr_t,
         clock_id: *mut crate::clockid_t,
@@ -133,13 +206,19 @@ extern "C" {
         target_os = "l4re",
         target_os = "linux",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_condattr_getpshared(
         attr: *const crate::pthread_condattr_t,
         pshared: *mut c_int,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "emscripten", target_os = "linux",))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "emscripten",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_condattr_setclock(
         attr: *mut crate::pthread_condattr_t,
         clock_id: crate::clockid_t,
@@ -151,6 +230,7 @@ extern "C" {
         target_os = "linux",
         target_os = "l4re",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_condattr_setpshared(
         attr: *mut crate::pthread_condattr_t,
@@ -162,6 +242,7 @@ extern "C" {
         target_os = "emscripten",
         target_os = "l4re",
         target_os = "linux",
+        target_os = "cosmo",
     ))]
     pub fn pthread_create(
         native: *mut crate::pthread_t,
@@ -178,6 +259,7 @@ extern "C" {
         target_os = "l4re",
         target_os = "linux",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_getschedparam(
         native: crate::pthread_t,
@@ -191,14 +273,23 @@ extern "C" {
         target_os = "android",
         target_os = "emscripten",
         target_os = "l4re",
-        target_os = "linux"
+        target_os = "linux",
+        target_os = "cosmo",
     ))]
     pub fn pthread_kill(thread: crate::pthread_t, sig: c_int) -> c_int;
 
-    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+    #[cfg(any(
+        all(target_os = "linux", not(target_env = "ohos")),
+        target_os = "cosmo",
+    ))]
     pub fn pthread_mutex_consistent(mutex: *mut crate::pthread_mutex_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     #[cfg_attr(gnu_time_bits64, link_name = "__pthread_mutex_timedlock64")]
     #[cfg_attr(musl_redir_time64, link_name = "__pthread_mutex_timedlock_time64")]
     pub fn pthread_mutex_timedlock(
@@ -217,6 +308,7 @@ extern "C" {
         target_os = "l4re",
         target_os = "linux",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_mutexattr_getpshared(
         attr: *const crate::pthread_mutexattr_t,
@@ -241,6 +333,7 @@ extern "C" {
         target_os = "linux",
         target_os = "l4re",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_mutexattr_setpshared(
         attr: *mut crate::pthread_mutexattr_t,
@@ -259,6 +352,7 @@ extern "C" {
         target_os = "linux",
         target_os = "l4re",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_rwlockattr_getpshared(
         attr: *const crate::pthread_rwlockattr_t,
@@ -271,6 +365,7 @@ extern "C" {
         target_os = "linux",
         target_os = "l4re",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_rwlockattr_setpshared(
         attr: *mut crate::pthread_rwlockattr_t,
@@ -280,7 +375,7 @@ extern "C" {
     // FIXME(1.0): These shoul be combined to the version that takes an optional unsafe function.
     #[cfg(any(target_os = "l4re", target_os = "linux"))]
     pub fn pthread_once(control: *mut crate::pthread_once_t, routine: extern "C" fn()) -> c_int;
-    #[cfg(target_vendor = "apple")]
+    #[cfg(any(target_vendor = "apple", target_os = "cosmo"))]
     pub fn pthread_once(
         once_control: *mut crate::pthread_once_t,
         init_routine: Option<unsafe extern "C" fn()>,
@@ -291,6 +386,7 @@ extern "C" {
         target_os = "l4re",
         target_os = "linux",
         target_vendor = "apple",
+        target_os = "cosmo",
     ))]
     pub fn pthread_setschedparam(
         native: crate::pthread_t,
@@ -307,7 +403,8 @@ extern "C" {
         target_os = "android",
         target_os = "emscripten",
         target_os = "l4re",
-        target_os = "linux"
+        target_os = "linux",
+        target_os = "cosmo",
     ))]
     pub fn pthread_sigmask(
         how: c_int,
@@ -315,18 +412,43 @@ extern "C" {
         oldset: *mut crate::sigset_t,
     ) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_spin_destroy(lock: *mut crate::pthread_spinlock_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_spin_init(lock: *mut crate::pthread_spinlock_t, pshared: c_int) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_spin_lock(lock: *mut crate::pthread_spinlock_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_spin_trylock(lock: *mut crate::pthread_spinlock_t) -> c_int;
 
-    #[cfg(any(target_os = "android", target_os = "l4re", target_os = "linux"))]
+    #[cfg(any(
+        target_os = "android",
+        target_os = "l4re",
+        target_os = "linux",
+        target_os = "cosmo",
+    ))]
     pub fn pthread_spin_unlock(lock: *mut crate::pthread_spinlock_t) -> c_int;
 }

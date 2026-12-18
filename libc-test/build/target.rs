@@ -218,6 +218,10 @@ impl Target {
         self.os == "android"
     }
 
+    pub fn cosmo(&self) -> bool {
+        self.os == "cosmo"
+    }
+
     pub fn cygwin(&self) -> bool {
         self.os == "cygwin"
     }

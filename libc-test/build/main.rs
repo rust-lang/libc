@@ -85,6 +85,7 @@ fn do_ctest(t: &Target) {
     match t {
         t if t.android() => test_android(t),
         t if t.apple() => test_apple(t),
+        t if t.cosmo() => test_cosmo(t),
         t if t.dragonfly() => test_dragonflybsd(t),
         t if t.emscripten() => test_emscripten(t),
         t if t.freebsd() => test_freebsd(t),
@@ -2510,6 +2511,186 @@ fn test_android(t: &Target) {
     cfg.build_test("../src/lib.rs", "ctest_output.rs");
 
     test_linux_like_apis(t);
+}
+
+fn test_cosmo(t: &Target) {
+    assert!(t.cosmo());
+
+    let mut cfg = ctest_cfg();
+
+    cfg.define("_GNU_SOURCE", None);
+    cfg.define("_BSD_SOURCE", None);
+    cfg.define("_COSMO_SOURCE", None);
+    cfg.define("_XOPEN_SOURCE", None);
+
+    // `libc/thread/thread.h` trips this
+    cfg.flag("-Wno-missing-field-initializers");
+
+    headers!(
+        cfg,
+        "arpa/inet.h",
+        "cosmo.h",
+        "cpio.h",
+        "ctype.h",
+        "dirent.h",
+        "dlfcn.h",
+        "err.h",
+        "errno.h",
+        "fcntl.h",
+        "fnmatch.h",
+        "getopt.h",
+        "glob.h",
+        "grp.h",
+        "inttypes.h",
+        "ifaddrs.h",
+        "libgen.h",
+        "limits.h",
+        "linux/futex.h",
+        "locale.h",
+        "malloc.h",
+        "memory.h",
+        "mntent.h",
+        "net/if.h",
+        "net/if_arp.h",
+        "netdb.h",
+        "netinet/in.h",
+        "netinet/ip.h",
+        "netinet/tcp.h",
+        "netinet/udp.h",
+        "paths.h",
+        "poll.h",
+        "pthread.h",
+        "pty.h",
+        "pwd.h",
+        "resolv.h",
+        "sched.h",
+        "semaphore.h",
+        "shadow.h",
+        "signal.h",
+        "spawn.h",
+        "stdint.h",
+        "stdio.h",
+        "stdlib.h",
+        "string.h",
+        "strings.h",
+        "sys/auxv.h",
+        "sys/cdefs.h",
+        "sys/dir.h",
+        "sys/errno.h",
+        "sys/event.h",
+        "sys/fcntl.h",
+        "sys/file.h",
+        "sys/ioctl.h",
+        "sys/ipc.h",
+        "sys/mman.h",
+        "sys/mount.h",
+        "sys/msg.h",
+        "sys/param.h",
+        "sys/poll.h",
+        "sys/prctl.h",
+        "sys/procfs.h",
+        "sys/random.h",
+        "sys/reboot.h",
+        "sys/resource.h",
+        "sys/select.h",
+        "sys/sendfile.h",
+        "sys/signal.h",
+        "sys/socket.h",
+        "sys/statfs.h",
+        "sys/stat.h",
+        "sys/statvfs.h",
+        "sys/syscall.h",
+        "sys/sysinfo.h",
+        "sys/sysmacros.h",
+        "sys/termios.h",
+        "sys/time.h",
+        "sys/times.h",
+        "sys/ttydefaults.h",
+        "sys/types.h",
+        "sys/ucontext.h",
+        "sys/uio.h",
+        "sys/un.h",
+        "sys/user.h",
+        "sys/utsname.h",
+        "sys/vfs.h",
+        "sys/wait.h",
+        "syscall.h",
+        "syslog.h",
+        "termios.h",
+        "threads.h",
+        "time.h",
+        "ucontext.h",
+        "unistd.h",
+        "utime.h",
+        "utmp.h",
+        "utmpx.h",
+        "wait.h",
+        "wchar.h",
+    );
+
+    // Skip anonymous unions/structs.
+    cfg.skip_union(|u| u.ident().starts_with("__c_anonymous_"));
+    cfg.skip_struct(|s| s.ident().starts_with("__c_anonymous_"));
+    cfg.skip_alias(|ty| ty.ident().starts_with("__c_anonymous_"));
+
+    cfg.skip_struct(move |s| {
+        match s.ident() {
+            // Extern types
+            "DIR" | "FILE" => true,
+            // https://github.com/jart/cosmopolitan/pull/1569
+            "timeval" => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_alias(move |s| {
+        match s.ident() {
+            // FIXME(sighandler): `sighandler_t` type is incorrect, see:
+            // https://github.com/rust-lang/libc/issues/1359
+            "sighandler_t" => true,
+            // https://github.com/jart/cosmopolitan/pull/1569
+            "suseconds_t" => true,
+            _ => false,
+        }
+    });
+
+    cfg.rename_struct_ty(move |ty| match ty {
+        "DIR" | "Dl_info" => Some(ty.to_string()),
+        t if t.ends_with("_t") => Some(t.to_string()),
+        _ => None,
+    });
+
+    cfg.skip_fn(|f| {
+        match f.ident() {
+            // https://github.com/jart/cosmopolitan/issues/1568
+            "umount" | "umount2" | "acct" | "sethostname" | "vhangup" => true,
+            // https://github.com/jart/cosmopolitan/issues/1550
+            "fgetpwent" | "putpwent" | "fgetgrent" | "putgrent" => true,
+            // https://github.com/jart/cosmopolitan/issues/1567
+            "setspent" | "endspent" | "getspent" | "sgetspent" => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_static(|s| {
+        match s.ident() {
+            // https://github.com/jart/cosmopolitan/issues/1568
+            "MCL_ONFAULT" | "BS2" | "FF2" | "VT2" => true,
+            // https://github.com/jart/cosmopolitan/pull/1570
+            "MNT_FORCE" | "MNT_DETACH" | "MNT_EXPIRE" | "UMOUNT_NOFOLLOW" | "MNT_BYFSID" => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct_field_type(|s, f| {
+        match (s.ident(), f.ident()) {
+            // anonymous struct type
+            ("utmpx", "ut_exit") => true,
+            _ => false,
+        }
+    });
+
+    cfg.build_test("../src/lib.rs", "ctest_output.rs");
 }
 
 fn test_freebsd(t: &Target) {

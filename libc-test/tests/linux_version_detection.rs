@@ -77,6 +77,7 @@ fn missing_or_malformed_encoded_version() {
 
 #[test]
 #[should_panic]
+#[cfg(not(panic = "abort"))]
 fn malformed_split_major_still_panics() {
     detect(&[
         ("LINUX_VERSION_CODE", "330240"),
@@ -86,6 +87,7 @@ fn malformed_split_major_still_panics() {
 
 #[test]
 #[should_panic]
+#[cfg(not(panic = "abort"))]
 fn malformed_split_minor_still_panics() {
     detect(&[
         ("LINUX_VERSION_CODE", "330240"),

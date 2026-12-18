@@ -124,6 +124,7 @@ Common sources include:
 * Apple XNU: <https://github.com/apple-oss-distributions/xnu>,
   libc <https://github.com/apple-oss-distributions/Libc/tree/main/include>
 * Android: <https://cs.android.com/android/platform/superproject/main>
+* Cosmopolitan: <https://github.com/jart/cosmopolitan/>
 * Cygwin: <https://github.com/cygwin/cygwin> (official mirror),
   <https://cygwin.com/cgit/newlib-cygwin/tree> (original)
 * DragonFlyBSD: <https://github.com/DragonFlyBSD/DragonFlyBSD> (official mirror),
