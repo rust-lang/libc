@@ -431,6 +431,12 @@ extern "C" {
     }
 
     pub fn clock() -> clock_t;
+    pub fn strftime(
+        buf: *mut c_char,
+        maxsize: size_t,
+        format: *const c_char,
+        timeptr: *const tm,
+    ) -> size_t;
     #[link_name = "_get_daylight"]
     pub fn get_daylight(hours: *mut c_int) -> errno_t;
     #[link_name = "_get_dstbias"]
