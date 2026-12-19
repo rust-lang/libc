@@ -9,7 +9,12 @@ target="$1"
 uname -a
 case "$(uname -s)" in
     FreeBSD) deps="pkg install -y libnghttp2 curl" ;;
-    NetBSD) deps="/usr/sbin/pkg_add curl" ;;
+    NetBSD)
+        # FIXME: cdn.NetBSD.org refused connection recently.
+        pkg_conf="$(sed 's|https://cdn\.NetBSD\.org[^;]*;*||' /etc/pkg_install.conf)"
+        echo "$pkg_conf" > /etc/pkg_install.conf
+        deps="/usr/sbin/pkg_add curl"
+        ;;
     # Solaris and Illumos already have curl installed
     *) deps="true" ;;
 esac
