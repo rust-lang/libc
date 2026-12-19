@@ -141,6 +141,8 @@ pub const SO_VLANPRIO: c_int = 0x100c;
 pub const USER_ATEXIT_MAX: c_int = 21;
 pub const USER_MAXID: c_int = 22;
 pub const SO_OVERFLOWED: c_int = 0x1009;
+/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines) for details.
+pub const SO_TS_CLOCK_MAX: c_int = super::SO_TS_REALTIME;
 
 extern "C" {
     pub fn sendmmsg(
