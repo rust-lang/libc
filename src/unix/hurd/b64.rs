@@ -12,8 +12,6 @@ pub type uint_fast64_t = c_ulong;
 
 pub type __quad_t = c_long;
 pub type __u_quad_t = c_ulong;
-pub type __intmax_t = c_long;
-pub type __uintmax_t = c_ulong;
 
 pub type __squad_type = c_long;
 pub type __uquad_type = c_ulong;
