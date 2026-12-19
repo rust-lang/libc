@@ -2605,6 +2605,8 @@ fn test_freebsd(t: &Target) {
         "sys/socketvar.h",
         (freebsd_ge_15, "sys/ktls.h"),
         "netinet/in_pcb.h", // must be after sys/socketvar.h, sys/ktls.h
+        "netinet/tcp_var.h",
+        "netinet/udp_var.h",
         "sys/stat.h",
         "sys/statvfs.h",
         "sys/sysctl.h",
