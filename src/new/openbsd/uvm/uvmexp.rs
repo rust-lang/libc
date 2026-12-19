@@ -111,6 +111,7 @@ s2! {
     }
 
     pub struct _ps_strings {
+        #[custom_default(ptr::null_mut())]
         pub val: *mut c_void,
     }
 }
