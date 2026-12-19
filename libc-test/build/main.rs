@@ -3228,6 +3228,10 @@ fn test_freebsd(t: &Target) {
             // happy...
             ("kinfo_proc", "ki_sparestrings") => true,
 
+            // FreeBSD 15.1 took `ki_reaper` and `ki_reapsubtree` from the spare space, which
+            // moved this field.
+            ("kinfo_proc", "ki_spareints") => freebsd >= (15, 1),
+
             // `__sem_base` is a private struct field
             ("semid_ds", "__sem_base") => true,
 
