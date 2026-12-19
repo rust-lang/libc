@@ -1027,6 +1027,9 @@ pub const MAP_POPULATE: c_int = 0x08000;
 pub const MAP_NONBLOCK: c_int = 0x010000;
 pub const MAP_STACK: c_int = 0x020000;
 
+pub const MREMAP_MAYMOVE: c_int = 1;
+pub const MREMAP_FIXED: c_int = 2;
+
 pub const EDEADLK: c_int = 35;
 pub const ENAMETOOLONG: c_int = 36;
 pub const ENOLCK: c_int = 37;
@@ -3556,6 +3559,13 @@ extern "C" {
     pub fn madvise(addr: *mut c_void, len: size_t, advice: c_int) -> c_int;
     pub fn msync(addr: *mut c_void, len: size_t, flags: c_int) -> c_int;
     pub fn mprotect(addr: *mut c_void, len: size_t, prot: c_int) -> c_int;
+    pub fn mremap(
+        addr: *mut c_void,
+        len: size_t,
+        new_len: size_t,
+        flags: c_int,
+        ...
+    ) -> *mut c_void;
     pub fn getnameinfo(
         sa: *const crate::sockaddr,
         salen: crate::socklen_t,
