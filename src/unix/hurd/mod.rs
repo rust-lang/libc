@@ -239,8 +239,6 @@ pub type uint_least32_t = __uint_least32_t;
 pub type uint_least64_t = __uint_least64_t;
 pub type int_fast8_t = c_schar;
 pub type uint_fast8_t = c_uchar;
-pub type intmax_t = __intmax_t;
-pub type uintmax_t = __uintmax_t;
 
 pub type tcp_seq = u32;
 
