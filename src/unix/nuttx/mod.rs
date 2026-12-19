@@ -647,6 +647,74 @@ pub const SIGPOLL: c_int = SIGIO;
 pub const SIGPWR: c_int = 30;
 pub const SIGSYS: c_int = 31;
 
+pub const SIG_BLOCK: c_int = 1;
+pub const SIG_UNBLOCK: c_int = 2;
+pub const SIG_SETMASK: c_int = 3;
+
+pub const SA_NOCLDSTOP: c_int = 1 << 0;
+pub const SA_SIGINFO: c_int = 1 << 1;
+pub const SA_NOCLDWAIT: c_int = 1 << 2;
+pub const SA_ONSTACK: c_int = 1 << 3;
+pub const SA_RESTART: c_int = 1 << 4;
+pub const SA_NODEFER: c_int = 1 << 5;
+pub const SA_RESETHAND: c_int = 1 << 6;
+pub const SA_KERNELHAND: c_int = 1 << 7;
+pub const SA_NOMASK: c_int = SA_NODEFER;
+
+pub const SI_USER: c_int = 0;
+pub const SI_QUEUE: c_int = 1;
+pub const SI_TIMER: c_int = 2;
+pub const SI_ASYNCIO: c_int = 3;
+pub const SI_MESGQ: c_int = 4;
+pub const CLD_EXITED: c_int = 5;
+pub const CLD_KILLED: c_int = 6;
+pub const CLD_DUMPED: c_int = 7;
+pub const CLD_TRAPPED: c_int = 8;
+pub const CLD_STOPPED: c_int = 9;
+pub const CLD_CONTINUED: c_int = 10;
+
+pub const ILL_ILLOPC: c_int = 1;
+pub const ILL_ILLOPN: c_int = 2;
+pub const ILL_ILLADR: c_int = 3;
+pub const ILL_ILLTRP: c_int = 4;
+pub const ILL_PRVOPC: c_int = 5;
+pub const ILL_PRVREG: c_int = 6;
+pub const ILL_COPROC: c_int = 7;
+pub const ILL_BADSTK: c_int = 8;
+
+pub const FPE_INTDIV: c_int = 1;
+pub const FPE_INTOVF: c_int = 2;
+pub const FPE_FLTDIV: c_int = 3;
+pub const FPE_FLTOVF: c_int = 4;
+pub const FPE_FLTUND: c_int = 5;
+pub const FPE_FLTRES: c_int = 6;
+pub const FPE_FLTINV: c_int = 7;
+pub const FPE_FLTSUB: c_int = 8;
+
+pub const SEGV_MAPERR: c_int = 1;
+pub const SEGV_ACCERR: c_int = 2;
+
+pub const BUS_ADRALN: c_int = 1;
+pub const BUS_ADRERR: c_int = 2;
+pub const BUS_OBJERR: c_int = 3;
+
+pub const TRAP_BRKPT: c_int = 1;
+pub const TRAP_TRACE: c_int = 2;
+
+pub const POLL_IN: c_int = 1;
+pub const POLL_OUT: c_int = 2;
+pub const POLL_MSG: c_int = 3;
+pub const POLL_ERR: c_int = 4;
+pub const POLL_PRI: c_int = 5;
+pub const POLL_HUP: c_int = 6;
+
+pub const SIGEV_NONE: c_int = 0;
+pub const SIGEV_SIGNAL: c_int = 1;
+pub const SIGEV_THREAD_ID: c_int = 4;
+
+pub const SS_ONSTACK: c_int = 1;
+pub const SS_DISABLE: c_int = 2;
+
 // pthread.h
 pub const PTHREAD_MUTEX_NORMAL: i32 = 0;
 
