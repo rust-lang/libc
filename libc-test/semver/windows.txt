@@ -312,6 +312,7 @@ strcpy
 strcspn
 strdup
 strerror
+strftime
 strlen
 strncat
 strncmp
