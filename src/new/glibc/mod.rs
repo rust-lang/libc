@@ -1,7 +1,7 @@
 //! GNU libc.
 //!
 //! * Headers: <https://sourceware.org/git/?p=glibc.git> (official)
-//! * Headers: <https://github.com/sailfishos-mirror/glibc> (mirror)
+//! * Headers: <https://github.com/gnutools/glibc> (mirror)
 //!
 //! This module structure is modeled after glibc's source tree. Its build system selects headers
 //! from different locations based on the platform, which we mimic here with reexports.
@@ -10,7 +10,7 @@
 ///
 /// This directory contains default
 ///
-/// <https://github.com/sailfishos-mirror/glibc/tree/master/bits>
+/// <https://github.com/gnutools/glibc/tree/master/bits>
 mod bits {
     #[cfg(target_os = "linux")]
     pub(crate) mod signum_generic;
@@ -30,7 +30,7 @@ mod io {
 
 /// Source directory: `posix/`
 ///
-/// <https://github.com/sailfishos-mirror/glibc/tree/master/posix>
+/// <https://github.com/gnutools/glibc/tree/master/posix>
 mod posix {
     pub(crate) mod unistd;
 }
@@ -40,13 +40,13 @@ pub(crate) mod signal;
 
 /// Source directory: `socket/`
 ///
-/// <https://github.com/sailfishos-mirror/glibc/tree/master/socket>
+/// <https://github.com/gnutools/glibc/tree/master/socket>
 #[cfg(target_os = "linux")]
 mod socket;
 
 /// Source directory: `sysdeps/`
 ///
-/// <https://github.com/sailfishos-mirror/glibc/tree/master/sysdeps>
+/// <https://github.com/gnutools/glibc/tree/master/sysdeps>
 mod sysdeps {
     // FIXME(pthread): eventually all platforms should use this module
     #[cfg(target_os = "linux")]

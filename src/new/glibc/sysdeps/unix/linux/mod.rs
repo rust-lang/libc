@@ -1,6 +1,6 @@
 //! Source directory: `sysdeps/unix/sysv/linux` (the `sysv` is flattened).
 //!
-//! <https://github.com/sailfishos-mirror/glibc/tree/master/sysdeps/unix/sysv/linux>
+//! <https://github.com/gnutools/glibc/tree/master/sysdeps/unix/sysv/linux>
 
 /// Directory: `sysdeps/unix/sysv/linux/bits`
 pub(crate) mod bits {

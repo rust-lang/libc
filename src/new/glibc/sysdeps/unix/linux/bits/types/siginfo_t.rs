@@ -11,7 +11,7 @@
 //! - `sysdeps/unix/sysv/linux/mips/bits/siginfo-arch.h`
 //! - `sysdeps/unix/sysv/linux/sparc/bits/siginfo-arch.h`
 //!
-//! <https://github.com/sailfishos-mirror/glibc/blob/master/sysdeps/unix/sysv/linux/bits/types/siginfo_t.h>
+//! <https://github.com/gnutools/glibc/blob/master/sysdeps/unix/sysv/linux/bits/types/siginfo_t.h>
 
 use crate::prelude::*;
 
