@@ -543,6 +543,9 @@ fn test_openbsd(t: &Target) {
             // Removed in OpenBSD 7.8
             "CTL_FS" | "SO_NETPROC" => true,
 
+            // Remove in OpenBSD 8.0
+            "KERN_STACKGAPRANDOM" => true,
+
             _ => false,
         }
     });
