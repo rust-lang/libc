@@ -3414,7 +3414,7 @@ cfg_if! {
         extern "C" {
             // Only `getspnam_r` is implemented for musl, out of all of the reenterant
             // functions from `shadow.h`.
-            // https://git.musl-libc.org/cgit/musl/tree/include/shadow.h
+            // https://github.com/kraj/musl/blob/0b44a0315b47dd8eced9f3b7f31580cf14bbfc01/include/shadow.h
             pub fn getspnam_r(
                 name: *const c_char,
                 spbuf: *mut crate::spwd,
