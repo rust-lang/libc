@@ -145,7 +145,8 @@ Common sources include:
   <https://cvsweb.netbsd.org/bsdweb.cgi> (original)
 * OpenBSD: <https://github.com/openbsd> (official mirror),
   <https://cvsweb.openbsd.org/src> (original)
-* RedoxOS: <https://gitlab.redox-os.org/redox-os/relibc>
+* RedoxOS: <https://github.com/redox-os/relibc> (official mirror),
+  <https://gitlab.redox-os.org/redox-os/relibc> (original)
 * RTEMS: <https://github.com/rtems/rtems> (official mirror),
   <https://gitlab.rtems.org/rtems/rtos/rtems> (original)
 * Uclibc: <https://github.com/wbx-github/uclibc-ng> (mirror),
