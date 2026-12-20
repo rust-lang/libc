@@ -132,7 +132,7 @@ Common sources include:
 * FreeBSD: <https://github.com/freebsd/freebsd-src> (official mirror),
   <https://cgit.freebsd.org/src/tree> (original)
 * Fuchsia: <https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/>
-* Glibc: <https://github.com/sailfishos-mirror/glibc> (unofficial mirror),
+* Glibc: <https://github.com/gnutools/glibc> (official mirror),
   <https://sourceware.org/git/?p=glibc.git;a=tree> (original)
 * Illumos: <https://github.com/illumos/illumos-gate> (official mirror),
   <https://code.illumos.org/plugins/gitiles/illumos-gate/+/refs/heads/master> (original)

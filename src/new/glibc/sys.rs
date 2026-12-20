@@ -1,6 +1,6 @@
 //! Source directory: `sys/`
 //!
-//! <https://github.com/sailfishos-mirror/glibc/tree/master/sys>
+//! <https://github.com/gnutools/glibc/tree/master/sys>
 
 #[cfg(target_os = "linux")]
 pub(crate) mod statvfs {

@@ -1,6 +1,6 @@
 //! Source header: `sysdeps/unix/sysv/linux/sys/mount.h`
 //!
-//! <https://github.com/sailfishos-mirror/glibc/blob/master/sysdeps/unix/sysv/linux/sys/mount.h>
+//! <https://github.com/gnutools/glibc/blob/master/sysdeps/unix/sysv/linux/sys/mount.h>
 
 pub use crate::new::linux_uapi::linux::mount::*;
 use crate::prelude::*;
