@@ -136,7 +136,7 @@ version = "0.3.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
- "libc 0.2.191 (registry+https://github.com/rust-lang/crates.io-index)",
+ "libc 0.2.191",
  "windows-sys",
 ]
 
@@ -159,7 +159,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
- "libc 0.2.191 (registry+https://github.com/rust-lang/crates.io-index)",
+ "libc 0.2.191",
  "r-efi",
 ]
 
@@ -178,15 +178,15 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 [[package]]
 name = "libc"
 version = "0.2.191"
-dependencies = [
- "rustc-std-workspace-core",
-]
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+version = "0.2.192"
+dependencies = [
+ "rustc-std-workspace-core",
+]
 
 [[package]]
 name = "libc-test"
@@ -197,7 +197,7 @@ dependencies = [
  "cfg-if",
  "ctest 0.5.2",
  "glob",
- "libc 0.2.191",
+ "libc 0.2.192",
  "proc-macro2",
  "regex",
  "syn",
@@ -300,7 +300,7 @@ checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
  "bitflags",
  "errno",
- "libc 0.2.191 (registry+https://github.com/rust-lang/crates.io-index)",
+ "libc 0.2.191",
  "linux-raw-sys",
  "windows-sys",
 ]
