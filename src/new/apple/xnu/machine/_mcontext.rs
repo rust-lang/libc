@@ -5,6 +5,8 @@ cfg_if! {
         pub use crate::i386::_mcontext::*;
     } else if #[cfg(any(target_arch = "arm", target_arch = "aarch64"))] {
         pub use crate::arm::_mcontext::*;
+    } else if #[cfg(target_arch = "powerpc")] {
+        pub use crate::ppc::_mcontext::*;
     } else {
         // Unsupported arch
     }

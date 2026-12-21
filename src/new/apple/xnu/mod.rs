@@ -18,6 +18,12 @@ pub(crate) mod i386 {
     pub(crate) mod _mcontext;
 }
 
+/// Directory: `ppc/` (Mac OS X 10.5 and earlier)
+#[cfg(target_arch = "powerpc")]
+pub(crate) mod ppc {
+    pub(crate) mod _mcontext;
+}
+
 pub(crate) mod mach;
 
 /// Directory: `machine/`
