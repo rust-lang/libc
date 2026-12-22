@@ -143,6 +143,7 @@ Common sources include:
   <https://git.musl-libc.org/cgit/musl/tree> (original)
 * NetBSD: <https://github.com/NetBSD> (official mirror),
   <https://cvsweb.netbsd.org/bsdweb.cgi> (original)
+* Nuttx: <https://github.com/apache/nuttx>
 * OpenBSD: <https://github.com/openbsd> (official mirror),
   <https://cvsweb.openbsd.org/src> (original)
 * RedoxOS: <https://gitlab.redox-os.org/redox-os/relibc>
