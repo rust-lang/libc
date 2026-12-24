@@ -91,6 +91,7 @@ fn do_ctest(t: &Target) {
         // QuRT ctest requires a sched_yield stub (static inline in SDK).
         t if t.qurt() => return,
         t if t.aix() => return test_aix(t),
+        t if t.hurd() => return test_hurd(t),
         t => panic!("unknown target {t:?}"),
     }
 }
@@ -5988,6 +5989,286 @@ fn test_aix(t: &Target) {
 
     let c_enums = ["uio_rw"];
     cfg.alias_is_c_enum(move |e| c_enums.contains(&e));
+
+    cfg.build_test("../src/lib.rs", "ctest_output.rs");
+}
+
+fn test_hurd(t: &Target) {
+    assert!(t.hurd());
+
+    let versions = &*VERSIONS;
+
+    let mut cfg = ctest_cfg();
+    cfg.define("_GNU_SOURCE", None);
+
+    headers!(
+        cfg,
+        "aio.h",
+        "ctype.h",
+        "dirent.h",
+        "dlfcn.h",
+        "elf.h",
+        "errno.h",
+        "execinfo.h",
+        "fcntl.h",
+        "fnmatch.h",
+        "getopt.h",
+        "glob.h",
+        "gnu/libc-version.h",
+        "grp.h",
+        "iconv.h",
+        "ifaddrs.h",
+        "langinfo.h",
+        "libgen.h",
+        "limits.h",
+        "link.h",
+        "locale.h",
+        "malloc.h",
+        "mntent.h",
+        "mqueue.h",
+        "net/ethernet.h",
+        "net/if.h",
+        "net/if_arp.h",
+        "net/route.h",
+        "netdb.h",
+        "netinet/in.h",
+        "netinet/ip.h",
+        "netinet/tcp.h",
+        "netinet/udp.h",
+        "netinet/icmp6.h",
+        "paths.h",
+        "poll.h",
+        "pthread.h",
+        "pty.h",
+        "pwd.h",
+        "regex.h",
+        "resolv.h",
+        "sched.h",
+        "semaphore.h",
+        "shadow.h",
+        "signal.h",
+        "spawn.h",
+        "stddef.h",
+        "stdint.h",
+        "stdio.h",
+        "stdlib.h",
+        "string.h",
+        "sys/file.h",
+        "sys/ioctl.h",
+        "sys/ipc.h",
+        "sys/mman.h",
+        "sys/msg.h",
+        "sys/random.h",
+        "sys/reboot.h",
+        "sys/resource.h",
+        "sys/sem.h",
+        "sys/sendfile.h",
+        "sys/shm.h",
+        "sys/socket.h",
+        "sys/stat.h",
+        "sys/statvfs.h",
+        "sys/time.h",
+        "sys/times.h",
+        "sys/types.h",
+        "sys/uio.h",
+        "sys/un.h",
+        "sys/utsname.h",
+        "sys/vfs.h",
+        "sys/xattr.h",
+        "sys/wait.h",
+        "syslog.h",
+        "termios.h",
+        "time.h",
+        "ucontext.h",
+        "unistd.h",
+        "utime.h",
+        "utmp.h",
+        "utmpx.h",
+        "wchar.h",
+    );
+
+    // Just pass all these through, no need for a "struct" prefix
+    let typedef_structs = [
+        "FILE",
+        "fd_set",
+        "Dl_info",
+        "DIR",
+        "Elf32_Phdr",
+        "Elf64_Phdr",
+        "Elf32_Shdr",
+        "Elf64_Shdr",
+        "Elf32_Sym",
+        "Elf64_Sym",
+        "Elf32_Ehdr",
+        "Elf64_Ehdr",
+        "Elf32_Chdr",
+        "Elf64_Chdr",
+    ];
+    // typedefs don't need any keywords
+    cfg.rename_struct_ty(move |ty| typedef_structs.contains(&ty).then_some(ty.to_string()))
+        .rename_struct_ty(|ty| ty.ends_with("_t").then_some(ty.to_string()))
+        .rename_union_ty(|ty| ty.ends_with("_t").then_some(ty.to_string()));
+
+    let c_enums = [
+        "__ioctl_dir",
+        "__ioctl_datum",
+        "__priority_which",
+        "__pthread_contentionscope",
+        "__pthread_detachstate",
+        "__pthread_inheritsched",
+        "__pthread_mutex_protocol",
+        "__pthread_mutex_robustness",
+        "__pthread_mutex_type",
+        "__pthread_process_shared",
+        "__rlimit_resource",
+        "tcp_ca_state",
+    ];
+    cfg.alias_is_c_enum(move |e| c_enums.contains(&e));
+
+    cfg.volatile_struct_field(|s, f| match (s.ident(), f.ident()) {
+        // 'aio_buf' is of type 'volatile void**' but since we cannot
+        // express that in Rust types, we have to explicitly tell the
+        // checker about it here.
+        ("aiocb", "aio_buf") => true,
+        _ => false,
+    });
+
+    cfg.skip_const(move |constant| {
+        match constant.ident() {
+            // The value of CEOL used to change depending on whether unistd.h
+            // is included before or after including sys/ioctl.h or termios.h.
+            // It was fixed (to 0) in glibc 2.45.
+            // CBRK is a compat for CEOL, so follows the same.
+            "CEOL" | "CBRK" if versions.glibc.unwrap() < (2, 45) => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct(move |struct_| {
+        match struct_.ident() {
+            // On Hurd, the type of `ut_tv` field of `struct utmpx`
+            // can be an anonymous struct, so an extra struct,
+            // which is absent in glibc, has to be defined.
+            "__timeval" => true,
+
+            // Extern types
+            "DIR" | "FILE" | "fpos_t" | "timezone" => true,
+            // Extern deprecated types
+            "fpos64_t" => true,
+
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct_field(move |struct_, field| {
+        match (struct_.ident(), field.ident()) {
+            // These cannot be tested when "resolv.h" is included.
+            ("Elf64_Phdr" | "Elf32_Phdr", "p_type") => true,
+
+            // the `ifr_ifru` field is an anonymous union
+            ("ifreq", "ifr_ifru") => true,
+
+            // Mapped as void pointer
+            ("__pthread_barrier", "__queue") => true,
+            ("__pthread_cond", "__queue") => true,
+            ("__pthread_rwlock", "__readerqueue") => true,
+            ("__pthread_rwlock", "__writerqueue") => true,
+
+            // FIXME(hurd): The layout of __pthread_attr is internal,
+            // and exposed only to match the C type.
+            ("__pthread_attr", "__schedparam") => true,
+
+            // FIXME(hurd): Fix the type of this struct member.
+            ("utmpx", "ut_session") => true,
+
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct_field_type(move |struct_, field| {
+        match (struct_.ident(), field.ident()) {
+            // This is a weird union, don't check the type.
+            ("ifaddrs", "ifa_ifu") => true,
+            // sighandler_t type is super weird
+            ("sigaction", "sa_sigaction") => true,
+            // __timeval type is a patch which doesn't exist in glibc
+            ("utmpx", "ut_tv") => true,
+
+            _ => false,
+        }
+    });
+
+    cfg.skip_fn(move |func| {
+        match func.ident() {
+            // There are two versions of the sterror_r function, see
+            //
+            // https://linux.die.net/man/3/strerror_r
+            //
+            // An XSI-compliant version provided if:
+            //
+            // (_POSIX_C_SOURCE >= 200112L || _XOPEN_SOURCE >= 600)
+            //  && ! _GNU_SOURCE
+            //
+            // and a GNU specific version provided if _GNU_SOURCE is defined.
+            //
+            // libc provides bindings for the XSI-compliant version, which is
+            // preferred for portable applications.
+            //
+            // We skip the test here since here _GNU_SOURCE is defined, and
+            // test the XSI version below.
+            "strerror_r" => true,
+
+            // There are two versions of basename(3) on Hurd with glibc, see
+            //
+            // https://man7.org/linux/man-pages/man3/basename.3.html
+            //
+            // If libgen.h is included, then the POSIX version will be available;
+            // If _GNU_SOURCE is defined and string.h is included, then the GNU one
+            // will be used.
+            //
+            // libc exposes both of them, providing a prefix to differentiate between
+            // them.
+            //
+            // Because the name with prefix is not a valid symbol in C, we have to
+            // skip the tests.
+            "posix_basename" => true,
+            "gnu_basename" => true,
+
+            // FIXME(hurd): function pointers changed since newer versions of GNU libc
+            "strtol" | "strtoll" | "strtoul" | "strtoull" | "fscanf" | "scanf" | "sscanf" => true,
+
+            _ => false,
+        }
+    });
+
+    cfg.skip_alias(move |ty| {
+        match ty.ident() {
+            // FIXME(sighandler): `sighandler_t` type is incorrect, see:
+            // https://github.com/rust-lang/libc/issues/1359
+            "sighandler_t" => true,
+
+            // Convenience aliases, they do not exist as C types.
+            "Elf_Addr" | "Elf_Half" | "Elf_Ehdr" | "Elf_Phdr" | "Elf_Shdr" | "Elf_Sym" => true,
+
+            // FIXME(hurd): helper internal aliases that do not exist as real C types.
+            "__s16_type" => true,
+            "__s32_type" => true,
+            "__s64_type" => true,
+            "__slong32_type" => true,
+            "__slongword_type" => true,
+            "__squad_type" => true,
+            "__sword_type" => true,
+            "__u16_type" => true,
+            "__u32_type" => true,
+            "__u64_type" => true,
+            "__ulong32_type" => true,
+            "__ulongword_type" => true,
+            "__uquad_type" => true,
+            "__uword_type" => true,
+
+            _ => false,
+        }
+    });
 
     cfg.build_test("../src/lib.rs", "ctest_output.rs");
 }
