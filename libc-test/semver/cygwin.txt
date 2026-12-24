@@ -896,3 +896,4 @@ utimensat
 vhangup
 vm_offset_t
 vm_size_t
+wait4

@@ -2402,4 +2402,6 @@ extern "C" {
     pub fn setutxent();
     pub fn utmpxname(file: *const c_char) -> c_int;
     pub fn updwtmpx(file: *const c_char, utmpx: *const utmpx);
+
+    pub fn wait4(pid: pid_t, status: *mut c_int, options: c_int, rusage: *mut rusage) -> pid_t;
 }
