@@ -510,6 +510,7 @@ login_tty
 madvise
 memalign
 mkdirat
+mkfifoat
 mknodat
 mkostemp
 mkostemps
