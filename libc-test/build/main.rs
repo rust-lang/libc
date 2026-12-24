@@ -47,7 +47,13 @@ fn do_cc(t: &Target) {
     if t.linux() && !t.wali() {
         cc::Build::new().file("src/nlmsg.c").compile("nlmsg");
     }
-    if (t.linux() || t.l4re() || t.android() || t.emscripten() || t.solaris() || t.illumos())
+    if (t.linux()
+        || t.l4re()
+        || t.android()
+        || t.emscripten()
+        || t.solaris()
+        || t.illumos()
+        || t.hurd())
         && !t.wali()
     {
         cc::Build::new().file("src/sigrt.c").compile("sigrt");
