@@ -17,7 +17,7 @@ use crate::target::Target;
 
 fn do_cc(t: &Target) {
     if t.families.iter().any(|x| x == "unix") || t.cygwin() {
-        let exclude = t.redox() || t.wasi() || t.wali() || t.qurt();
+        let exclude = t.wasi() || t.wali() || t.qurt();
         if !exclude {
             let mut cmsg = cc::Build::new();
 
@@ -906,12 +906,14 @@ fn test_redox(t: &Target) {
 
     let mut cfg = ctest_cfg();
     cfg.flag("-Wno-deprecated-declarations");
+    cfg.define("_GNU_SOURCE", None); // for bits/ucred.h
 
     headers!(
         cfg,
         "ctype.h",
         "dirent.h",
         "dlfcn.h",
+        "elf.h",
         "errno.h",
         "fcntl.h",
         "fnmatch.h",
@@ -926,30 +928,90 @@ fn test_redox(t: &Target) {
         "netinet/tcp.h",
         "paths.h",
         "poll.h",
+        "pthread.h",
+        "pty.h",
         "pwd.h",
         "semaphore.h",
+        "signal.h",
         "string.h",
         "strings.h",
+        "sys/epoll.h",
         "sys/file.h",
         "sys/ioctl.h",
         "sys/mman.h",
         "sys/ptrace.h",
+        "sys/random.h",
         "sys/resource.h",
+        "sys/select.h",
         "sys/socket.h",
         "sys/stat.h",
         "sys/statvfs.h",
         "sys/time.h",
+        "sys/times.h",
         "sys/types.h",
         "sys/uio.h",
         "sys/un.h",
         "sys/utsname.h",
         "sys/wait.h",
+        "syslog.h",
         "termios.h",
         "time.h",
         "unistd.h",
         "utime.h",
+        "utmp.h",
         "wchar.h",
     );
+
+    cfg.skip_signededness(move |c| match c {
+        // For consistency with other platforms. Actually a function ptr.
+        "sighandler_t" => true,
+        _ => false,
+    });
+
+    cfg.rename_struct_ty(|ty| match ty {
+        n if n.starts_with("pthread") => Some(ty.to_string()),
+        // alias to off_t
+        "fpos_t" => Some(ty.to_string()),
+        // typedef
+        "fd_set" => Some(ty.to_string()),
+        // alias to typedef Dl_info_t
+        "Dl_info" => "Dl_info_t".to_string().into(),
+        _ => None,
+    });
+
+    cfg.skip_struct(move |struct_| {
+        match struct_.ident() {
+            // opaque types
+            "DIR" | "FILE" => true,
+            // these are defined as union
+            n if n.starts_with("pthread") => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_struct_field_type(
+        move |struct_, field| match (struct_.ident(), field.ident()) {
+            // sighandler_t type is super weird
+            ("sigaction", "sa_sigaction") => true,
+            _ => false,
+        },
+    );
+
+    cfg.skip_fn(move |func| {
+        // These are not defined yet
+        match func.ident() {
+            "res_init" => true,
+            "times" => true,
+            _ => false,
+        }
+    });
+
+    cfg.skip_const(move |constant| match constant.ident() {
+        // These are not defined yet
+        "IFNAMSIZ" | "IF_NAMESIZE" | "LOG_FACMASK" | "LOG_PRIMASK" => true,
+        "PRIO_MAX" | "PRIO_MIN" | "SIGIOT" | "USRQUOTA" | "GRPQUOTA" => true,
+        _ => false,
+    });
 
     cfg.build_test("../src/lib.rs", "ctest_output.rs");
 }
