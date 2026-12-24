@@ -36,6 +36,7 @@ fn do_cc(t: &Target) {
             || t.dragonfly()
             || t.triple.contains("bsd")
             || t.cygwin()
+            || t.hurd()
         {
             cc::Build::new().file("src/makedev.c").compile("makedev");
         }

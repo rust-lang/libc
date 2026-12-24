@@ -11,6 +11,7 @@
     target_os = "netbsd",
     target_os = "openbsd",
     target_os = "cygwin",
+    target_os = "hurd",
 ))]
 
 use libc::{
@@ -33,6 +34,7 @@ cfg_if::cfg_if! {
         target_os = "hurd",
         target_os = "openbsd",
         target_os = "cygwin",
+        target_os = "hurd",
     ))] {
         pub type MajorRetType = c_uint;
         pub type MinorRetType = c_uint;
@@ -114,6 +116,21 @@ fn test_openbsd_like() {
             }
         }
         compare(major, (1 << 24) - 1);
+    }
+}
+
+// Hurd allows 8 bits for major and 24 for minor, using a custom scheme:
+// mmmmMMmm -- where M is a hex digit of the major number, and m is for the minor
+#[test]
+#[cfg(target_os = "hurd")]
+fn test_hurd_like() {
+    for major in [0, 1, 255] {
+        for minor_exp in [1, 7, 8, 16, 24] {
+            for minor in [(1 << minor_exp) - 1, (1 << minor_exp)] {
+                compare(major, minor);
+            }
+        }
+        compare(major, (1 << 8) - 1);
     }
 }
 
