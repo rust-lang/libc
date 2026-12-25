@@ -416,6 +416,8 @@ extern "C" {
             pub fn gmtime_s(destTime: *mut tm, srcTime: *const time_t) -> c_int;
             #[link_name = "_localtime32_s"]
             pub fn localtime_s(tmDest: *mut tm, sourceTime: *const time_t) -> crate::errno_t;
+            #[link_name = "_mktime32"]
+            pub fn mktime(tm: *mut tm) -> time_t;
             #[link_name = "_time32"]
             pub fn time(destTime: *mut time_t) -> time_t;
         } else {
@@ -425,6 +427,8 @@ extern "C" {
             pub fn gmtime_s(destTime: *mut tm, srcTime: *const time_t) -> c_int;
             #[link_name = "_localtime64_s"]
             pub fn localtime_s(tmDest: *mut tm, sourceTime: *const time_t) -> crate::errno_t;
+            #[link_name = "_mktime64"]
+            pub fn mktime(tm: *mut tm) -> time_t;
             #[link_name = "_time64"]
             pub fn time(destTime: *mut time_t) -> time_t;
         }

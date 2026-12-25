@@ -263,6 +263,7 @@ memcpy
 memmove
 memset
 mkdir
+mktime
 off_t
 open
 open_osfhandle
