@@ -4359,7 +4359,7 @@ f! {
     }
 
     pub unsafe fn MALLOCX_ALIGN(lg: c_uint) -> c_int {
-        ffsl(lg as c_long - 1)
+        ffsl(lg as c_long) - 1
     }
 
     pub const unsafe fn MALLOCX_TCACHE(tc: c_int) -> c_int {
