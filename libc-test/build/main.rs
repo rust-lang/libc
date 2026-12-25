@@ -44,6 +44,9 @@ fn do_cc(t: &Target) {
     if (t.android() || t.linux()) && !t.wali() {
         cc::Build::new().file("src/errqueue.c").compile("errqueue");
     }
+    if (t.linux() && !t.wali()) || t.android() || t.cygwin() || t.hurd() {
+        cc::Build::new().file("src/cpuset.c").compile("cpuset");
+    }
     if t.linux() && !t.wali() {
         cc::Build::new().file("src/nlmsg.c").compile("nlmsg");
     }
