@@ -6,3 +6,5 @@ pub(crate) mod elf_common;
 pub(crate) mod file;
 pub(crate) mod ioccom;
 pub(crate) mod socket;
+#[cfg(not(any(freebsd10, freebsd11)))]
+pub(crate) mod socketvar;

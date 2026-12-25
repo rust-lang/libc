@@ -267,11 +267,17 @@ cfg_if! {
         // FIXME(1.0,remove): these bindings should be left in a public submodule.
         pub use net::if_mib::*;
         pub use net::route::*;
+        pub use netinet::in_pcb::*;
+        pub use netinet::tcp::*;
+        pub use netinet::tcp_var::*;
+        pub use netinet::udp_var::*;
         pub use netinet6::in6_var::*;
         pub use sys::elf_common::*;
         pub use sys::file::*;
         pub use sys::ioccom::*;
         pub use sys::socket::*;
+        #[cfg(not(any(freebsd10, freebsd11)))]
+        pub use sys::socketvar::*;
     } else if #[cfg(target_os = "helenos")] {
         pub use abi::errno::*;
         pub use bits::*;
