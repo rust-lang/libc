@@ -4266,6 +4266,7 @@ ftello64
 ftok
 ftruncate64
 futex_waitv
+fwrite_unlocked
 genlmsghdr
 getdomainname
 getdtablesize
