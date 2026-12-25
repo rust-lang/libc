@@ -45,7 +45,7 @@ s! {
 }
 
 pub const AF_UNIX: c_int = 1;
-pub const AF_INET6: c_int = 28;
+pub const AF_INET6: crate::sa_family_t = 28;
 
 pub const FIONBIO: c_ulong = 0x8004667e;
 

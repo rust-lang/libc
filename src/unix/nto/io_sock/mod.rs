@@ -75,7 +75,7 @@ s! {
 }
 
 pub const SCM_CREDS: c_int = 0x03;
-pub const AF_INET6: c_int = 28;
+pub const AF_INET6: sa_family_t = 28;
 pub const AF_BLUETOOTH: c_int = 36;
 pub const pseudo_AF_KEY: c_int = 27;
 pub const MSG_NOSIGNAL: c_int = 0x20000;
