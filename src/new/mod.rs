@@ -257,6 +257,7 @@ cfg_if! {
         pub use sys::sysctl::*;
         pub use uvm::uvmexp::*;
     } else if #[cfg(target_os = "nuttx")] {
+        pub use sys::mman::*;
         pub use sys::mount::*;
     } else if #[cfg(any(target_os = "nto", target_os = "qnx"))] {
         pub use net::bpf::*;
