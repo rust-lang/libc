@@ -47,6 +47,9 @@ fn do_cc(t: &Target) {
     if t.linux() && !t.wali() {
         cc::Build::new().file("src/nlmsg.c").compile("nlmsg");
     }
+    if t.linux() && (t.gnu() || t.musl()) && !t.wali() {
+        cc::Build::new().file("src/sun_len.c").compile("sun_len");
+    }
     if (t.linux()
         || t.l4re()
         || t.android()
