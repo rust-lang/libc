@@ -4495,6 +4495,8 @@ extern "C" {
     pub fn aio_cancel(fd: c_int, aiocbp: *mut aiocb) -> c_int;
     pub fn chflags(path: *const c_char, flags: c_uint) -> c_int;
     pub fn fchflags(fd: c_int, flags: c_uint) -> c_int;
+    pub fn fchflagsat(dirfd: c_int, pathname: *const c_char, flags: u32, atflags: c_int) -> c_int;
+    pub fn getumask() -> mode_t;
     pub fn lchflags(path: *const c_char, flags: c_uint) -> c_int;
     pub fn lchmod(path: *const c_char, mode: mode_t) -> c_int;
     pub fn clock_getres(clk_id: crate::clockid_t, tp: *mut crate::timespec) -> c_int;
@@ -5215,6 +5217,8 @@ extern "C" {
     pub fn mkfifoat(dirfd: c_int, pathname: *const c_char, mode: mode_t) -> c_int;
     pub fn mknodat(dirfd: c_int, pathname: *const c_char, mode: mode_t, dev: dev_t) -> c_int;
     pub fn freadlink(fd: c_int, buf: *mut c_char, size: size_t) -> c_int;
+    pub fn dup3(src: c_int, dst: c_int, flags: c_int) -> c_int;
+    pub fn pipe2(fds: *mut c_int, flags: c_int) -> c_int;
 
     // exec* marked as prohibited on tvOS and watchOS.
     #[cfg(not(any(target_os = "tvos", target_os = "watchos")))]

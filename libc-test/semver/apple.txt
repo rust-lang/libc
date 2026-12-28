@@ -1855,6 +1855,7 @@ dirfd
 dirname
 disconnectx
 dqblk
+dup3
 duplocale
 endgrent
 endpwent
@@ -1863,6 +1864,7 @@ endutxent
 faccessat
 fchdir
 fchflags
+fchflagsat
 fclonefileat
 fdopendir
 fgetattrlist
@@ -1917,6 +1919,7 @@ getrusage
 getservbyport
 getservent
 getsid
+getumask
 getutxent
 getutxid
 getutxline
@@ -2042,6 +2045,7 @@ os_unfair_lock_t
 os_unfair_lock_trylock
 os_unfair_lock_unlock
 pause
+pipe2
 policy_t
 popen
 posix_madvise
