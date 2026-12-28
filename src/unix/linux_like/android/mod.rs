@@ -958,9 +958,9 @@ pub const PTHREAD_EXPLICIT_SCHED: c_int = 0;
 pub const PTHREAD_INHERIT_SCHED: c_int = 1;
 
 // stdio.h
-pub const RENAME_NOREPLACE: c_int = 1;
-pub const RENAME_EXCHANGE: c_int = 2;
-pub const RENAME_WHITEOUT: c_int = 4;
+pub const RENAME_NOREPLACE: c_uint = 1;
+pub const RENAME_EXCHANGE: c_uint = 2;
+pub const RENAME_WHITEOUT: c_uint = 4;
 
 pub const FIOCLEX: c_int = 0x5451;
 pub const FIONCLEX: c_int = 0x5450;
