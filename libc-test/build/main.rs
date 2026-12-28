@@ -343,6 +343,7 @@ fn test_apple(t: &Target) {
         match func.ident() {
             // close calls the close_nocancel system call on x86
             "close" if x86_64 => true,
+            "dup3" | "fchflagsat" | "getumask" | "pipe2" => apple.unwrap() < (27, 0),
             // FIXME(1.0): std removed libresolv support: https://github.com/rust-lang/rust/pull/102766
             "res_init" => true,
             // https://github.com/rust-lang/libc/issues/5409
