@@ -412,8 +412,12 @@ extern "C" {
             pub fn ctime(sourceTime: *const time_t) -> *mut c_char;
             #[link_name = "_difftime32"]
             pub fn difftime(timeEnd: time_t, timeStart: time_t) -> c_double;
+            #[link_name = "_gmtime32"]
+            pub fn gmtime(sourceTime: *const time_t) -> *mut tm;
             #[link_name = "_gmtime32_s"]
             pub fn gmtime_s(destTime: *mut tm, srcTime: *const time_t) -> c_int;
+            #[link_name = "_localtime32"]
+            pub fn localtime(sourceTime: *const time_t) -> *mut tm;
             #[link_name = "_localtime32_s"]
             pub fn localtime_s(tmDest: *mut tm, sourceTime: *const time_t) -> crate::errno_t;
             #[link_name = "_mktime32"]
@@ -423,8 +427,12 @@ extern "C" {
         } else {
             pub fn ctime(sourceTime: *const time_t) -> *mut c_char;
             pub fn difftime(timeEnd: time_t, timeStart: time_t) -> c_double;
+            #[link_name = "_gmtime64"]
+            pub fn gmtime(sourceTime: *const time_t) -> *mut tm;
             #[link_name = "_gmtime64_s"]
             pub fn gmtime_s(destTime: *mut tm, srcTime: *const time_t) -> c_int;
+            #[link_name = "_localtime64"]
+            pub fn localtime(sourceTime: *const time_t) -> *mut tm;
             #[link_name = "_localtime64_s"]
             pub fn localtime_s(tmDest: *mut tm, sourceTime: *const time_t) -> crate::errno_t;
             #[link_name = "_mktime64"]
