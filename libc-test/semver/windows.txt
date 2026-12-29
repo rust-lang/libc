@@ -230,6 +230,7 @@ getpeername
 getpid
 getsockname
 getsockopt
+gmtime
 gmtime_s
 ino_t
 int16_t
@@ -253,6 +254,7 @@ isupper
 isxdigit
 labs
 listen
+localtime
 localtime_s
 lseek
 lseek64
