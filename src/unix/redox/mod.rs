@@ -1112,6 +1112,9 @@ pub const RLIMIT_RTTIME: c_int = 15;
 /// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
 /// for details.
 pub const RLIMIT_NLIMITS: c_int = 16;
+/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
+/// for details.
+pub const RLIM_NLIMITS: c_int = RLIMIT_NLIMITS;
 
 pub const RUSAGE_SELF: c_int = 0;
 pub const RUSAGE_CHILDREN: c_int = -1;
