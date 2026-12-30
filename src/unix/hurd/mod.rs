@@ -14,10 +14,6 @@ pub type __u32_type = c_uint;
 pub type __slongword_type = c_long;
 pub type __ulongword_type = c_ulong;
 
-pub type __u_char = c_uchar;
-pub type __u_short = c_ushort;
-pub type __u_int = c_uint;
-pub type __u_long = c_ulong;
 pub type __int8_t = c_schar;
 pub type __uint8_t = c_uchar;
 pub type __int16_t = c_short;
@@ -88,12 +84,6 @@ pub type off64_t = __off64_t;
 pub type useconds_t = __useconds_t;
 pub type socklen_t = __socklen_t;
 
-pub type u_char = __u_char;
-pub type u_short = __u_short;
-pub type u_int = __u_int;
-pub type u_long = __u_long;
-pub type quad_t = __quad_t;
-pub type u_quad_t = __u_quad_t;
 pub type fsid_t = __fsid_t;
 pub type loff_t = __loff_t;
 
@@ -122,10 +112,6 @@ pub type suseconds_t = __suseconds_t;
 pub type ulong = c_ulong;
 pub type ushort = c_ushort;
 pub type uint = c_uint;
-pub type u_int8_t = __uint8_t;
-pub type u_int16_t = __uint16_t;
-pub type u_int32_t = __uint32_t;
-pub type u_int64_t = __uint64_t;
 pub type register_t = c_int;
 pub type __sigset_t = c_ulong;
 pub type sigset_t = __sigset_t;
