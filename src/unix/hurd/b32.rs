@@ -10,9 +10,6 @@ pub type uint_fast16_t = c_uint;
 pub type uint_fast32_t = c_uint;
 pub type uint_fast64_t = c_ulonglong;
 
-pub type __quad_t = c_longlong;
-pub type __u_quad_t = c_ulonglong;
-
 pub type __squad_type = __int64_t;
 pub type __uquad_type = __uint64_t;
 pub type __sword_type = c_int;
