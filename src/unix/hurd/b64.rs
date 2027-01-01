@@ -3,13 +3,6 @@ use crate::prelude::*;
 pub type __int64_t = c_long;
 pub type __uint64_t = c_ulong;
 
-pub type int_fast16_t = c_long;
-pub type int_fast32_t = c_long;
-pub type int_fast64_t = c_long;
-pub type uint_fast16_t = c_ulong;
-pub type uint_fast32_t = c_ulong;
-pub type uint_fast64_t = c_ulong;
-
 pub type __squad_type = c_long;
 pub type __uquad_type = c_ulong;
 pub type __sword_type = c_long;

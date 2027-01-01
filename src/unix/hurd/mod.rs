@@ -20,14 +20,6 @@ pub type __int16_t = c_short;
 pub type __uint16_t = c_ushort;
 pub type __int32_t = c_int;
 pub type __uint32_t = c_uint;
-pub type __int_least8_t = __int8_t;
-pub type __uint_least8_t = __uint8_t;
-pub type __int_least16_t = __int16_t;
-pub type __uint_least16_t = __uint16_t;
-pub type __int_least32_t = __int32_t;
-pub type __uint_least32_t = __uint32_t;
-pub type __int_least64_t = __int64_t;
-pub type __uint_least64_t = __uint64_t;
 
 pub type __dev_t = __uword_type;
 pub type __ino_t = __ulongword_type;
@@ -214,17 +206,6 @@ pub type gregset_t = [greg_t; 19usize];
 pub type __ioctl_dir = c_uint;
 
 pub type __ioctl_datum = c_uint;
-
-pub type int_least8_t = __int_least8_t;
-pub type int_least16_t = __int_least16_t;
-pub type int_least32_t = __int_least32_t;
-pub type int_least64_t = __int_least64_t;
-pub type uint_least8_t = __uint_least8_t;
-pub type uint_least16_t = __uint_least16_t;
-pub type uint_least32_t = __uint_least32_t;
-pub type uint_least64_t = __uint_least64_t;
-pub type int_fast8_t = c_schar;
-pub type uint_fast8_t = c_uchar;
 
 pub type tcp_seq = u32;
 
@@ -2709,42 +2690,6 @@ pub const UINT8_MAX: u8 = u8::MAX;
 pub const UINT16_MAX: u16 = u16::MAX;
 #[deprecated(since = "0.2.190", note = "Use `u32::MAX` instead.")]
 pub const UINT32_MAX: u32 = u32::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_least8_t::MIN` instead.")]
-pub const INT_LEAST8_MIN: int_least8_t = int_least8_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_least16_t::MIN` instead.")]
-pub const INT_LEAST16_MIN: int_least16_t = int_least16_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_least32_t::MIN` instead.")]
-pub const INT_LEAST32_MIN: int_least32_t = int_least32_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_least8_t::MAX` instead.")]
-pub const INT_LEAST8_MAX: int_least8_t = int_least8_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_least16_t::MAX` instead.")]
-pub const INT_LEAST16_MAX: int_least16_t = int_least16_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_least32_t::MAX` instead.")]
-pub const INT_LEAST32_MAX: int_least32_t = int_least32_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_least8_t::MAX` instead.")]
-pub const UINT_LEAST8_MAX: uint_least8_t = uint_least8_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_least16_t::MAX` instead.")]
-pub const UINT_LEAST16_MAX: uint_least16_t = uint_least16_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_least32_t::MAX` instead.")]
-pub const UINT_LEAST32_MAX: uint_least32_t = uint_least32_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_fast8_t::MIN` instead.")]
-pub const INT_FAST8_MIN: int_fast8_t = int_fast8_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_fast16_t::MIN` instead.")]
-pub const INT_FAST16_MIN: int_fast16_t = int_fast16_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_fast32_t::MIN` instead.")]
-pub const INT_FAST32_MIN: int_fast32_t = int_fast32_t::MIN;
-#[deprecated(since = "0.2.190", note = "Use `int_fast8_t::MAX` instead.")]
-pub const INT_FAST8_MAX: int_fast8_t = int_fast8_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_fast16_t::MAX` instead.")]
-pub const INT_FAST16_MAX: int_fast16_t = int_fast16_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `int_fast32_t::MAX` instead.")]
-pub const INT_FAST32_MAX: int_fast32_t = int_fast32_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_fast8_t::MAX` instead.")]
-pub const UINT_FAST8_MAX: uint_fast8_t = uint_fast8_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_fast16_t::MAX` instead.")]
-pub const UINT_FAST16_MAX: uint_fast16_t = uint_fast16_t::MAX;
-#[deprecated(since = "0.2.190", note = "Use `uint_fast32_t::MAX` instead.")]
-pub const UINT_FAST32_MAX: uint_fast32_t = uint_fast32_t::MAX;
 #[deprecated(since = "0.2.190", note = "Use `intptr_t::MIN` instead.")]
 pub const INTPTR_MIN: intptr_t = intptr_t::MIN;
 #[deprecated(since = "0.2.190", note = "Use `intptr_t::MAX` instead.")]
@@ -2773,22 +2718,6 @@ pub const INT32_WIDTH: usize = 32;
 pub const UINT32_WIDTH: usize = 32;
 pub const INT64_WIDTH: usize = 64;
 pub const UINT64_WIDTH: usize = 64;
-pub const INT_LEAST8_WIDTH: usize = 8;
-pub const UINT_LEAST8_WIDTH: usize = 8;
-pub const INT_LEAST16_WIDTH: usize = 16;
-pub const UINT_LEAST16_WIDTH: usize = 16;
-pub const INT_LEAST32_WIDTH: usize = 32;
-pub const UINT_LEAST32_WIDTH: usize = 32;
-pub const INT_LEAST64_WIDTH: usize = 64;
-pub const UINT_LEAST64_WIDTH: usize = 64;
-pub const INT_FAST8_WIDTH: usize = 8;
-pub const UINT_FAST8_WIDTH: usize = 8;
-pub const INT_FAST16_WIDTH: usize = 32;
-pub const UINT_FAST16_WIDTH: usize = 32;
-pub const INT_FAST32_WIDTH: usize = 32;
-pub const UINT_FAST32_WIDTH: usize = 32;
-pub const INT_FAST64_WIDTH: usize = 64;
-pub const UINT_FAST64_WIDTH: usize = 64;
 pub const INTPTR_WIDTH: usize = 32;
 pub const UINTPTR_WIDTH: usize = 32;
 pub const INTMAX_WIDTH: usize = 64;
