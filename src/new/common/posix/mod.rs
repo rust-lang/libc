@@ -10,6 +10,7 @@
     target_os = "linux",
     target_os = "qurt",
     target_vendor = "apple",
+    target_os = "cosmo",
 ))]
 pub(crate) mod pthread;
 pub(crate) mod unistd;
