@@ -3778,6 +3778,12 @@ extern "C" {
         nobj: size_t,
         stream: *mut crate::FILE,
     ) -> size_t;
+    pub fn fwrite_unlocked(
+        buf: *const c_void,
+        size: size_t,
+        nobj: size_t,
+        stream: *mut crate::FILE,
+    ) -> size_t;
     pub fn inotify_rm_watch(fd: c_int, wd: c_int) -> c_int;
     pub fn inotify_init() -> c_int;
     pub fn inotify_init1(flags: c_int) -> c_int;
