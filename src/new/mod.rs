@@ -249,6 +249,7 @@ cfg_if! {
         pub use utmp_::*;
         pub use utmpx_::*;
     } else if #[cfg(target_os = "openbsd")] {
+        pub use net80211::ieee80211::*;
         pub use netinet::if_ether::*;
         pub use sys::ipc::*;
         pub use sys::sched::*;
