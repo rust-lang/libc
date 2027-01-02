@@ -29,7 +29,11 @@ cfg_if! {
     ))] {
         pub type uid_t = c_ushort;
         pub type gid_t = c_ushort;
-    } else if #[cfg(any(target_os = "nto", target_os = "qnx"))] {
+    } else if #[cfg(any(
+        target_os = "nto",
+        target_os = "qnx",
+        target_os = "redox"
+    ))] {
         pub type uid_t = i32;
         pub type gid_t = i32;
     } else {
@@ -314,7 +318,7 @@ cfg_if! {
         target_os = "nto",
         target_os = "qnx",
         target_os = "l4re",
-        target_os = "hurd"
+        target_os = "hurd",
     )))] {
         pub const USRQUOTA: c_int = 0;
         pub const GRPQUOTA: c_int = 1;
@@ -332,7 +336,7 @@ cfg_if! {
         target_os = "illumos",
         target_os = "solaris",
         target_os = "cygwin",
-        target_os = "espidf"
+        target_os = "espidf",
     )))] {
         pub const IF_NAMESIZE: size_t = 16;
         pub const IFNAMSIZ: size_t = IF_NAMESIZE;
@@ -405,12 +409,13 @@ pub const IN6ADDR_ANY_INIT: in6_addr = in6_addr {
 };
 
 cfg_if! {
-    // Not present on iOS/tvOS/watchOS/visionOS
+    // Not present on iOS/tvOS/watchOS/visionOS/Redox
     if #[cfg(not(any(
         target_os = "ios",
         target_os = "tvos",
         target_os = "watchos",
         target_os = "visionos",
+        target_os = "redox",
     )))] {
         pub const ARPOP_REQUEST: u16 = 1;
         pub const ARPOP_REPLY: u16 = 2;
@@ -2247,6 +2252,7 @@ cfg_if! {
         target_os = "solaris",
         target_os = "cygwin",
         target_os = "aix",
+        target_os = "redox",
         target_os = "l4re",
     )))] {
         extern "C" {
@@ -2318,7 +2324,11 @@ cfg_if! {
 }
 
 cfg_if! {
-    if #[cfg(not(any(target_env = "uclibc", target_os = "nto")))] {
+    if #[cfg(not(any(
+        target_env = "uclibc",
+        target_os = "nto",
+        target_os = "redox"
+    )))] {
         extern "C" {
             pub fn open_wmemstream(ptr: *mut *mut wchar_t, sizeloc: *mut size_t) -> *mut FILE;
         }
@@ -2389,9 +2399,9 @@ cfg_if! {
                 buf: *mut c_char,
                 bufsiz: size_t,
             ) -> ssize_t;
-            #[cfg(not(target_os = "l4re"))]
+            #[cfg(not(any(target_os = "redox", target_os = "l4re")))]
             pub fn fmemopen(buf: *mut c_void, size: size_t, mode: *const c_char) -> *mut FILE;
-            #[cfg(not(target_os = "l4re"))]
+            #[cfg(not(any(target_os = "redox", target_os = "l4re")))]
             pub fn open_memstream(ptr: *mut *mut c_char, sizeloc: *mut size_t) -> *mut FILE;
             pub fn atexit(cb: extern "C" fn()) -> c_int;
             #[cfg(not(all(target_os = "linux", target_env = "gnu")))] // defined in new/glibc
