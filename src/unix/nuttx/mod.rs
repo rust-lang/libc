@@ -35,7 +35,7 @@ pub type suseconds_t = i32;
 pub type tcflag_t = u32;
 pub type clockid_t = c_int;
 pub type time_t = i64;
-pub type pollevent_t = u32;
+pub type pollevent_t = c_short;
 
 cfg_if! {
     if #[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))] {
@@ -220,7 +220,7 @@ s! {
         pub c_oflag: tcflag_t,
         pub c_cflag: tcflag_t,
         pub c_lflag: tcflag_t,
-        pub c_cc: [cc_t; 12],
+        pub c_cc: [cc_t; 17],
         pub c_speed: speed_t,
         __reserved: Padding<[usize; __DEFAULT_RESERVED_SIZE__]>,
     }
@@ -281,11 +281,6 @@ s! {
         pub fd: c_int,
         pub events: pollevent_t,
         pub revents: pollevent_t,
-
-        // Used internally by NuttX
-        pub arg: *const c_void,
-        pub cb: *const c_void,
-        pub r#priv: *const c_void,
     }
 }
 
@@ -332,8 +327,8 @@ pub const EXIT_SUCCESS: i32 = 0;
 pub const EXIT_FAILURE: i32 = 1;
 
 // time.h
-pub const CLOCK_REALTIME: i32 = 0;
-pub const CLOCK_MONOTONIC: i32 = 1;
+pub const CLOCK_REALTIME: i32 = 1;
+pub const CLOCK_MONOTONIC: i32 = 2;
 
 // errno.h
 pub const EPERM: i32 = 1;
@@ -545,7 +540,7 @@ pub const POLLOUT: pollevent_t = 0x04;
 pub const POLLWRNORM: pollevent_t = 0x04;
 pub const POLLWRBAND: pollevent_t = 0x04;
 pub const POLLHUP: pollevent_t = 0x10;
-pub const POLLRDHUP: pollevent_t = 0x10;
+pub const POLLRDHUP: pollevent_t = 0x2000;
 pub const POLLERR: pollevent_t = 0x08;
 pub const POLLNVAL: pollevent_t = 0x20;
 
@@ -574,18 +569,18 @@ pub const MSG_EOR: i32 = 0x000080;
 pub const SOL_SOCKET: i32 = 1;
 // Socket-level options
 pub const SO_BROADCAST: i32 = 1;
-pub const SO_ERROR: i32 = 4;
+pub const SO_ERROR: i32 = 69;
 pub const SO_KEEPALIVE: i32 = 5;
 pub const SO_LINGER: i32 = 6;
 pub const SO_OOBINLINE: i32 = 7;
-pub const SO_RCVBUF: i32 = 8;
+pub const SO_RCVBUF: i32 = 64;
 pub const SO_RCVTIMEO: i32 = 10;
-pub const SO_REUSEADDR: i32 = 11;
-pub const SO_SNDBUF: i32 = 12;
-pub const SO_SNDTIMEO: i32 = 14;
-pub const SO_TYPE: i32 = 15;
+pub const SO_REUSEADDR: i32 = 0;
+pub const SO_SNDBUF: i32 = 66;
+pub const SO_SNDTIMEO: i32 = 11;
+pub const SO_TYPE: i32 = 68;
 // Protocol-level socket options may begin with this value
-pub const __SO_PROTOCOL: i32 = 16;
+pub const __SO_PROTOCOL: i32 = 11;
 // Values for the 'how' argument of shutdown()
 pub const SHUT_RD: i32 = 1;
 pub const SHUT_WR: i32 = 2;
